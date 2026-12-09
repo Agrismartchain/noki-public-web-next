@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { DownloadPage } from "@/components/site/DownloadPage";
 import { resolveDriverAppUrl, resolveSuperAppUrl } from "@/lib/links/super-app-url";
-import { buildPageMetadata, renderJsonLd, webPageJsonLd } from "@/lib/seo/metadata";
+import { buildPageMetadata, mobileApplicationJsonLd, renderJsonLd, webPageJsonLd } from "@/lib/seo/metadata";
 import { assertLocale } from "@/lib/seo/i18n";
 
 type LocalizedPageProps = {
@@ -30,6 +30,9 @@ export default async function LocalizedDownloadPage({ params }: LocalizedPagePro
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: renderJsonLd(webPageJsonLd(currentLocale, "download")) }}
       />
+      {mobileApplicationJsonLd(currentLocale).map((app) => (
+        <script key={app.name} type="application/ld+json" dangerouslySetInnerHTML={{ __html: renderJsonLd(app) }} />
+      ))}
     </>
   );
 }

@@ -49,10 +49,10 @@ export function Hero({ language }: HeroProps) {
         <div className="noki-hero-visual-glow-yellow" aria-hidden="true" />
         <Image
           className="noki-hero-dashboard"
-          src="/assets/hero/hero-dashboard.png"
-          alt="NOKI SERVICES"
-          width={1448}
-          height={1086}
+          src="/assets/hero/hero-merchants-partners.webp"
+          alt="Partenaires professionnels NOKI SERVICES à Brazzaville"
+          width={1672}
+          height={941}
           priority
           unoptimized
         />

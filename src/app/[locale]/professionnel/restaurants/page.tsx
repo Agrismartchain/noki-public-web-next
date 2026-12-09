@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { MerchantAudiencePage } from "@/components/site/MerchantAudiencePage";
-import { buildPageMetadata, renderJsonLd, webPageJsonLd } from "@/lib/seo/metadata";
+import { breadcrumbJsonLd, buildPageMetadata, crumbLabels, renderJsonLd, webPageJsonLd } from "@/lib/seo/metadata";
 import { assertLocale } from "@/lib/seo/i18n";
 
 type LocalizedPageProps = {
@@ -23,6 +23,18 @@ export default async function LocalizedRestaurantsPage({ params }: LocalizedPage
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: renderJsonLd(webPageJsonLd(currentLocale, "restaurants")) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: renderJsonLd(
+            breadcrumbJsonLd(currentLocale, [
+              { name: crumbLabels.home[currentLocale], page: "home" },
+              { name: crumbLabels.professional[currentLocale], page: "professional" },
+              { name: "Restaurants", page: "restaurants" },
+            ]),
+          ),
+        }}
       />
     </>
   );

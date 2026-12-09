@@ -58,6 +58,34 @@ export const AUDIENCE_COPY = {
           desc: "Vous pourrez régler en cash à la réception, sans avance de fonds en ligne.",
         },
       ],
+      servicesKicker: "Les services NOKI",
+      servicesTitle: "Tout votre quotidien à Brazzaville",
+      services: [
+        {
+          key: "food",
+          title: "Restaurants et livraison de repas",
+          desc: "Commandez auprès des restaurants partenaires et suivez la livraison en direct.",
+          image: "/assets/hero/hero-food-delivery.webp",
+        },
+        {
+          key: "courses",
+          title: "Courses et supermarchés",
+          desc: "Faites vos courses en supermarché, livrées chez vous.",
+          image: "/assets/hero/hero-courses-supermarche.webp",
+        },
+        {
+          key: "taxi",
+          title: "Taxi, Taxi Moto et Cargo",
+          desc: "Réservez un trajet ou faites livrer un colis, en ville ou vers un autre quartier.",
+          image: "/assets/hero/hero-taxi-mobilite.webp",
+        },
+        {
+          key: "marketplace",
+          title: "Marketplace et commerçants partenaires",
+          desc: "Boutiques, vendeurs et pharmacies partenaires, avec paiement à la livraison.",
+          image: "/assets/hero/hero-merchants-partners.webp",
+        },
+      ],
       entriesKicker: "Vous travaillez avec NOKI ?",
       entriesTitle: "Deux espaces dédiés",
       entryPro: {
@@ -323,6 +351,34 @@ export const AUDIENCE_COPY = {
           desc: "You'll be able to pay cash on arrival, with no online prepayment.",
         },
       ],
+      servicesKicker: "NOKI services",
+      servicesTitle: "Everything you need, every day, in Brazzaville",
+      services: [
+        {
+          key: "food",
+          title: "Restaurants and food delivery",
+          desc: "Order from partner restaurants and track the delivery live.",
+          image: "/assets/hero/hero-food-delivery.webp",
+        },
+        {
+          key: "courses",
+          title: "Groceries and supermarkets",
+          desc: "Get your supermarket groceries delivered to your door.",
+          image: "/assets/hero/hero-courses-supermarche.webp",
+        },
+        {
+          key: "taxi",
+          title: "Taxi, Taxi Moto and Cargo",
+          desc: "Book a ride or send a parcel, across town or to another district.",
+          image: "/assets/hero/hero-taxi-mobilite.webp",
+        },
+        {
+          key: "marketplace",
+          title: "Marketplace and partner merchants",
+          desc: "Shops, sellers and partner pharmacies, with cash on delivery.",
+          image: "/assets/hero/hero-merchants-partners.webp",
+        },
+      ],
       entriesKicker: "Working with NOKI?",
       entriesTitle: "Two dedicated spaces",
       entryPro: {
@@ -585,6 +641,34 @@ export const AUDIENCE_COPY = {
         {
           title: "الدفع عند الاستلام",
           desc: "ستتمكن من الدفع نقدًا عند الاستلام، دون أي دفع مسبق عبر الإنترنت.",
+        },
+      ],
+      servicesKicker: "خدمات NOKI",
+      servicesTitle: "كل حياتك اليومية في برازافيل",
+      services: [
+        {
+          key: "food",
+          title: "المطاعم وتوصيل الوجبات",
+          desc: "اطلب من المطاعم الشريكة وتابع التوصيل مباشرة.",
+          image: "/assets/hero/hero-food-delivery.webp",
+        },
+        {
+          key: "courses",
+          title: "التسوق والسوبرماركت",
+          desc: "تسوّق من السوبرماركت مع التوصيل حتى باب منزلك.",
+          image: "/assets/hero/hero-courses-supermarche.webp",
+        },
+        {
+          key: "taxi",
+          title: "تاكسي، تاكسي دراجة وكارغو",
+          desc: "احجز رحلة أو أرسل طردًا، داخل المدينة أو إلى حي آخر.",
+          image: "/assets/hero/hero-taxi-mobilite.webp",
+        },
+        {
+          key: "marketplace",
+          title: "السوق والتجار الشركاء",
+          desc: "متاجر وبائعون وصيدليات شريكة، مع الدفع عند الاستلام.",
+          image: "/assets/hero/hero-merchants-partners.webp",
         },
       ],
       entriesKicker: "تعملون مع NOKI؟",

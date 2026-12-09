@@ -59,19 +59,19 @@ const ogImageAlt = {
 const seoCopy = {
   home: {
     fr: {
-      title: "NOKI | La Super App de Brazzaville",
+      title: "NOKI | Taxi, livraison de repas et courses à Brazzaville",
       description:
-        "NOKI réunit vos commandes du quotidien à Brazzaville dans une seule application : suivi en direct et paiement à la livraison. Professionnels et chauffeurs/livreurs, retrouvez votre espace dédié.",
+        "NOKI réunit à Brazzaville, Congo, le taxi et taxi moto, la livraison de repas, les courses en ligne et la livraison de colis dans une seule Super App : suivi en direct et paiement à la livraison. Téléchargez Noki Services pour commander, ou Noki Driver pour conduire.",
     },
     en: {
-      title: "NOKI | Brazzaville's Super App",
+      title: "NOKI | Taxi, food delivery and groceries in Brazzaville",
       description:
-        "NOKI brings everyday ordering in Brazzaville into one app: live tracking and cash on delivery. Businesses and drivers/couriers have their own dedicated space.",
+        "NOKI brings taxi and taxi moto rides, food delivery, online groceries and parcel delivery in Brazzaville, Congo into one Super App: live tracking and cash on delivery. Download Noki Services to order, or Noki Driver to drive.",
     },
     ar: {
-      title: "NOKI | التطبيق الشامل لبرازافيل",
+      title: "NOKI | تاكسي وتوصيل وجبات وتسوق في برازافيل",
       description:
-        "يجمع NOKI طلباتك اليومية في برازافيل داخل تطبيق واحد: تتبع مباشر ودفع عند الاستلام. للمحترفين وسائقي التوصيل فضاء خاص بهم.",
+        "يجمع NOKI في برازافيل بالكونغو التاكسي والتاكسي-دراجة وتوصيل الوجبات والتسوق عبر الإنترنت وتوصيل الطرود داخل تطبيق واحد شامل: تتبع مباشر ودفع عند الاستلام. حمّل Noki Services للطلب، أو Noki Driver للقيادة.",
     },
   },
   contact: {
@@ -231,13 +231,13 @@ const seoCopy = {
   },
   vendors: {
     fr: {
-      title: "Vendeurs | NOKI",
+      title: "Marketplace Congo — Vendeurs partenaires | NOKI",
       description:
-        "Vendez sur la marketplace NOKI ou utilisez seulement la livraison et le paiement à la livraison pour votre activité existante.",
+        "Vendez sur la marketplace NOKI au Congo-Brazzaville, ou utilisez seulement la livraison et le paiement à la livraison pour votre activité existante.",
     },
     en: {
-      title: "Sellers | NOKI",
-      description: "Sell on the NOKI marketplace, or just use delivery and cash on delivery for your existing business.",
+      title: "Congo marketplace — Partner sellers | NOKI",
+      description: "Sell on the NOKI marketplace in Congo-Brazzaville, or just use delivery and cash on delivery for your existing business.",
     },
     ar: {
       title: "البائعون | NOKI",
@@ -303,6 +303,19 @@ export function pageAlternates(page: SeoPage) {
   };
 }
 
+// Google Search Console / Bing Webmaster Tools site-ownership verification.
+// Read from env only -- never a hardcoded placeholder code -- so the <meta>
+// tag appears once NOKI supplies the real value and stays absent otherwise.
+function searchEngineVerification(): Metadata["verification"] {
+  const google = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+  const bing = process.env.BING_SITE_VERIFICATION?.trim();
+  if (!google && !bing) return undefined;
+  return {
+    google: google || undefined,
+    other: bing ? { "msvalidate.01": bing } : undefined,
+  };
+}
+
 export function buildPageMetadata(locale: Locale, page: SeoPage): Metadata {
   const copy = seoCopy[page][locale];
   const canonical = canonicalUrl(locale, page);
@@ -317,6 +330,7 @@ export function buildPageMetadata(locale: Locale, page: SeoPage): Metadata {
       canonical,
       languages: alternatives,
     },
+    verification: searchEngineVerification(),
     robots: page === "login" ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
       type: "website",
@@ -397,6 +411,90 @@ export function webPageJsonLd(locale: Locale, page: Exclude<SeoPage, "home">) {
       url: SITE_URL,
     },
   };
+}
+
+// Shared, short breadcrumb labels reused across every BreadcrumbList so
+// "Home"/"Businesses" text never drifts between pages.
+export const crumbLabels = {
+  home: { fr: "Accueil", en: "Home", ar: "الرئيسية" },
+  professional: { fr: "Professionnels", en: "Businesses", ar: "المحترفون" },
+  drivers: { fr: "Chauffeurs & livreurs", en: "Drivers & couriers", ar: "السائقون وعمال التوصيل" },
+} satisfies Record<string, Record<Locale, string>>;
+
+// Breadcrumb trail for a deep commercial page -- "name" is already-localized
+// copy the caller supplies (no translation here), "page" gives the canonical
+// URL via the existing pageRoutes/localizedPath machinery.
+export function breadcrumbJsonLd(locale: Locale, crumbs: { name: string; page: SeoPage }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: canonicalUrl(locale, crumb.page),
+    })),
+  };
+}
+
+// The two real, named Android apps -- never claims an iOS release or a
+// Play Store listing that doesn't exist; aggregateRating/ratingCount are
+// deliberately omitted since no real review data exists yet.
+export function mobileApplicationJsonLd(locale: Locale) {
+  const copy = seoCopy.download[locale];
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      name: "Noki Services",
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Android",
+      url: canonicalUrl(locale, "download"),
+      description: copy.description,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "MobileApplication",
+      name: "Noki Driver",
+      applicationCategory: "LifestyleApplication",
+      operatingSystem: "Android",
+      url: canonicalUrl(locale, "download"),
+      description: copy.description,
+    },
+  ];
+}
+
+// Area-served is Brazzaville -- the one city the site actually claims to
+// launch in -- never a wider claim the business hasn't made elsewhere.
+export function serviceJsonLd(locale: Locale) {
+  const services: { name: Record<Locale, string>; page: SeoPage }[] = [
+    {
+      page: "restaurants",
+      name: { fr: "Livraison de repas", en: "Food delivery", ar: "توصيل الوجبات" },
+    },
+    {
+      page: "supermarkets",
+      name: { fr: "Courses et supermarchés", en: "Groceries and supermarkets", ar: "التسوق والسوبرماركت" },
+    },
+    {
+      page: "driversTaxi",
+      name: { fr: "Taxi et Taxi Moto", en: "Taxi and Taxi Moto", ar: "تاكسي وتاكسي دراجة" },
+    },
+    {
+      page: "vendors",
+      name: { fr: "Marketplace et livraison de colis", en: "Marketplace and parcel delivery", ar: "السوق وتوصيل الطرود" },
+    },
+  ];
+
+  return services.map((service) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: service.name[locale],
+    name: service.name[locale],
+    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+    areaServed: { "@type": "City", name: "Brazzaville" },
+    url: canonicalUrl(locale, service.page),
+  }));
 }
 
 export function renderJsonLd(data: unknown) {

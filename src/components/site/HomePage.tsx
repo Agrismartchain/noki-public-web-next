@@ -6,6 +6,7 @@ import { SITE_COPY } from "@/components/site/content";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { useSiteLanguage } from "@/components/site/LanguageProvider";
+import { ServicesSection } from "@/components/site/ServicesSection";
 import { SuperAppHero } from "@/components/site/SuperAppHero";
 import { UsagesSection } from "@/components/site/UsagesSection";
 import { localizedPath } from "@/lib/seo/i18n";
@@ -22,6 +23,7 @@ export function HomePage({ superAppUrl, driverAppUrl }: HomePageProps) {
   const downloadLabels = AUDIENCE_COPY[language].download;
 
   const links = [
+    { key: "services", label: labels.servicesKicker, href: "#services" },
     { key: "usages", label: labels.usagesKicker, href: "#usages" },
     { key: "professional", label: labels.entryPro.title, href: localizedPath(language, "/professionnel") },
     { key: "drivers", label: labels.entryDriver.title, href: localizedPath(language, "/chauffeurs") },
@@ -49,6 +51,7 @@ export function HomePage({ superAppUrl, driverAppUrl }: HomePageProps) {
       />
       <main className="site-main">
         <SuperAppHero language={language} superAppUrl={superAppUrl} driverAppUrl={driverAppUrl} />
+        <ServicesSection language={language} />
         <UsagesSection language={language} />
         <AudienceEntries language={language} />
       </main>
