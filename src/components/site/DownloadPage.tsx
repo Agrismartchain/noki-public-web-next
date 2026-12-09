@@ -70,14 +70,9 @@ export function DownloadPage({ superAppUrl, driverAppUrl }: DownloadPageProps) {
 
                 <div className="noki-download-card-body">
                   <div className="noki-download-card-head">
-                    <Image
-                      className="noki-download-card-icon"
-                      src="/assets/brand/noki-logo-yellow.png"
-                      alt=""
-                      width={44}
-                      height={44}
-                      unoptimized
-                    />
+                    <span className="noki-download-card-icon" data-app={card.key}>
+                      <Image src="/assets/brand/noki-logo-yellow.png" alt="" width={30} height={30} unoptimized />
+                    </span>
                     <div>
                       <h2>{card.name}</h2>
                       <p className="noki-download-card-tagline">{card.tagline}</p>

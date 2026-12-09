@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { AUDIENCE_COPY } from "@/components/site/audienceContent";
 import { CourierAppPreview } from "@/components/site/CourierAppPreview";
 import { Footer } from "@/components/site/Footer";
@@ -29,6 +31,15 @@ export function DriversHub() {
       />
       <main className="site-main">
         <section className="noki-hub" aria-labelledby="noki-drivers-title" dir={direction}>
+          <div className="noki-hub-banner">
+            <Image
+              src="/assets/hero/hero-taxi-mobilite.webp"
+              alt=""
+              width={1672}
+              height={941}
+              unoptimized
+            />
+          </div>
           <h6>{labels.kicker}</h6>
           <h1 id="noki-drivers-title">{labels.title}</h1>
           <p>{labels.body}</p>

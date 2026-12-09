@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 import { AUDIENCE_COPY } from "@/components/site/audienceContent";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
@@ -30,6 +32,15 @@ export function VendorsPage() {
       />
       <main className="site-main">
         <section className="noki-hub" aria-labelledby="noki-vendors-title" dir={direction}>
+          <div className="noki-hub-banner">
+            <Image
+              src="/assets/hero/hero-merchants-partners.webp"
+              alt=""
+              width={1672}
+              height={941}
+              unoptimized
+            />
+          </div>
           <h6>{labels.kicker}</h6>
           <h1 id="noki-vendors-title">{labels.title}</h1>
           <p>{labels.body}</p>

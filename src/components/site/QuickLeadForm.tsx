@@ -74,6 +74,7 @@ export type QuickLeadFormProps = {
   formBody?: string;
   benefits?: string[];
   aside?: ReactNode;
+  heroImage?: { src: string; alt: string };
   successExtra?: ReactNode;
 };
 
@@ -96,6 +97,7 @@ export function QuickLeadForm({
   formBody,
   benefits,
   aside,
+  heroImage,
   successExtra,
 }: QuickLeadFormProps) {
   const { language } = useSiteLanguage();
@@ -251,7 +253,7 @@ export function QuickLeadForm({
   }
 
   return (
-    <ConversionShell mode="quick-lead" title={title} body={body} benefits={benefits} aside={aside}>
+    <ConversionShell mode="quick-lead" title={title} body={body} benefits={benefits} aside={aside} heroImage={heroImage}>
       <form className="noki-conversion-card noki-quick-lead-form" onSubmit={onSubmit} noValidate>
         {formTitle ? (
           <div className="noki-form-head">

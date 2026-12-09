@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 
 import { localizedPath } from "@/lib/seo/i18n";
 
@@ -73,6 +74,9 @@ export function Footer({ language }: FooterProps) {
 
       <div className="noki-footer-bottom">
         <span>{siteLabels.copyright.replace("{year}", String(new Date().getFullYear()))}</span>
+        <Link href="/legal" className="noki-footer-legal-link">
+          Centre légal
+        </Link>
         <span>{labels.designed}</span>
       </div>
     </footer>

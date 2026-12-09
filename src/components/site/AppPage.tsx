@@ -20,9 +20,11 @@ export function AppPage({ superAppUrl, leadCollectionConfigured }: AppPageProps)
   const copy = AUDIENCE_COPY[language].app;
   const common = AUDIENCE_COPY[language].common;
 
+  const heroImage = { src: "/assets/app/app-screen-accueil.webp", alt: copy.title };
+
   if (superAppUrl) {
     return (
-      <ConversionShell mode="app" kicker={copy.kicker} title={copy.title} body={copy.body}>
+      <ConversionShell mode="app" kicker={copy.kicker} title={copy.title} body={copy.body} heroImage={heroImage}>
         <div className="noki-conversion-card noki-app-open-card">
           <a className="noki-form-submit noki-app-open-cta" href={superAppUrl} target="_blank" rel="noopener noreferrer">
             {copy.ctaOpen}
@@ -34,7 +36,13 @@ export function AppPage({ superAppUrl, leadCollectionConfigured }: AppPageProps)
 
   if (!leadCollectionConfigured) {
     return (
-      <ConversionShell mode="app" kicker={copy.kicker} title={copy.noChannelTitle} body={copy.noChannelBody}>
+      <ConversionShell
+        mode="app"
+        kicker={copy.kicker}
+        title={copy.noChannelTitle}
+        body={copy.noChannelBody}
+        heroImage={heroImage}
+      >
         {null}
       </ConversionShell>
     );
@@ -44,6 +52,7 @@ export function AppPage({ superAppUrl, leadCollectionConfigured }: AppPageProps)
     <QuickLeadForm
       requestType="app_alert"
       page="/app"
+      heroImage={heroImage}
       roleLabel={copy.roleLabel}
       roleDefault={copy.roleDefault}
       messageLabel={copy.messageLabel}

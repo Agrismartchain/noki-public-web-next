@@ -14,9 +14,24 @@ import { useSiteLanguage } from "./LanguageProvider";
 //   values noki-api now accepts (phase20f), so the quick-request path and the
 //   full-onboarding path are both categorized reliably, never via free text.
 const AUDIENCE_SECTOR = {
-  restaurants: { sector: "food", page: "/professionnel/restaurants", category: "restaurant" },
-  supermarkets: { sector: "generalist", page: "/professionnel/supermarches", category: "supermarket" },
-  pharmacies: { sector: "health", page: "/professionnel/pharmacies", category: "pharmacy" },
+  restaurants: {
+    sector: "food",
+    page: "/professionnel/restaurants",
+    category: "restaurant",
+    image: "/assets/hero/hero-food-delivery.webp",
+  },
+  supermarkets: {
+    sector: "generalist",
+    page: "/professionnel/supermarches",
+    category: "supermarket",
+    image: "/assets/hero/hero-courses-supermarche.webp",
+  },
+  pharmacies: {
+    sector: "health",
+    page: "/professionnel/pharmacies",
+    category: "pharmacy",
+    image: "/assets/hero/hero-merchants-partners.webp",
+  },
 } as const;
 
 type MerchantAudience = keyof typeof AUDIENCE_SECTOR;
@@ -29,13 +44,14 @@ export function MerchantAudiencePage({ audience }: MerchantAudiencePageProps) {
   const { language } = useSiteLanguage();
   const copy = AUDIENCE_COPY[language][audience];
   const common = AUDIENCE_COPY[language].common;
-  const { sector, page, category } = AUDIENCE_SECTOR[audience];
+  const { sector, page, category, image } = AUDIENCE_SECTOR[audience];
   const onboardingHref = `${localizedPath(language, "/register")}?sector=${sector}&audience=${category}`;
 
   return (
     <QuickLeadForm
       requestType={category}
       page={page}
+      heroImage={{ src: image, alt: copy.title }}
       roleLabel={copy.roleLabel}
       roleDefault={copy.roleDefault}
       showCompany

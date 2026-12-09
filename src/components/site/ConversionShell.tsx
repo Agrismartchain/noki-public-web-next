@@ -18,10 +18,20 @@ type ConversionShellProps = {
   body: string;
   benefits?: string[];
   aside?: ReactNode;
+  heroImage?: { src: string; alt: string };
   children: ReactNode;
 };
 
-export function ConversionShell({ mode, kicker, title, body, benefits, aside, children }: ConversionShellProps) {
+export function ConversionShell({
+  mode,
+  kicker,
+  title,
+  body,
+  benefits,
+  aside,
+  heroImage,
+  children,
+}: ConversionShellProps) {
   const { language, direction, setLanguage } = useSiteLanguage();
   const common = CONVERSION_COPY[language].common;
   const nav = SITE_COPY[language].nav;
@@ -32,7 +42,7 @@ export function ConversionShell({ mode, kicker, title, body, benefits, aside, ch
         <Link className="noki-conversion-brand" href={localizedPath(language)} aria-label="NOKI SERVICES">
           <Image src="/assets/brand/noki-logo-yellow.png" alt="" width={38} height={38} priority unoptimized />
           <span>
-            <strong>NOKI</strong> SERVICE
+            <strong>NOKI</strong> SERVICES
           </span>
         </Link>
 
@@ -58,8 +68,13 @@ export function ConversionShell({ mode, kicker, title, body, benefits, aside, ch
 
       <main className="noki-conversion-main">
         <section className="noki-conversion-shell" aria-labelledby={`noki-${mode}-title`}>
-          <aside className="noki-conversion-side">
+          <aside className="noki-conversion-side" data-has-image={heroImage ? "true" : undefined}>
             <div className="noki-conversion-side-glow" aria-hidden="true" />
+            {heroImage ? (
+              <div className="noki-conversion-side-photo">
+                <Image src={heroImage.src} alt={heroImage.alt} width={640} height={420} unoptimized />
+              </div>
+            ) : null}
             <div className="noki-conversion-side-logo">
               <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI SERVICES" width={82} height={82} priority unoptimized />
             </div>
