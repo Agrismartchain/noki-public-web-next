@@ -6,11 +6,20 @@
 //
 // Interim fallback (2026-12-09, explicit owner decision): until a real
 // HTTPS CDN/VPS hosts the APKs, the owner authorized distributing them
-// straight from the Google Drive files they provided ("anyone with the
-// link" sharing already enabled on both). NOKI_SUPER_APP_URL /
+// straight from the Google Drive files they provided. NOKI_SUPER_APP_URL /
 // NOKI_DRIVER_APP_URL still take priority and should be set to the real
 // hosted URLs as soon as that infrastructure exists -- replace the
 // fallback below at that point.
+//
+// 2026-12-09 update: both files were moved into a dedicated "Noki Services
+// APKs" Drive folder and re-shared as read-only ("anyone with the link",
+// role: reader -- verified, no writer access and no Google account
+// required). The file IDs below are unchanged by that move. Verified
+// behavior of this exact URL shape: Drive serves an interstitial warning
+// page first ("this file is too large to scan for viruses" / "Download
+// anyway") for both APKs, not a direct one-click binary -- this is a
+// genuine extra step for visitors, not a broken link, until real hosting
+// replaces it.
 const DRIVE_FALLBACK_SUPER_APP_URL =
   "https://drive.google.com/uc?export=download&id=1349SuFzOqO0tIybVnFloHI5iqDLH_jb6";
 const DRIVE_FALLBACK_DRIVER_APP_URL =
