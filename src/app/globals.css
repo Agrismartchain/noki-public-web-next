@@ -5978,3 +5978,53 @@ html[data-lang="ar"] .noki-login-visual {
     box-shadow: none;
   }
 }
+
+.noki-faq-main {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 120px 24px 80px;
+}
+
+.noki-faq-kicker {
+  color: var(--color-accent);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+}
+
+.noki-faq-title {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  margin-bottom: 40px;
+}
+
+.noki-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.noki-faq-item {
+  border-bottom: 1px solid var(--color-divider);
+  padding-bottom: 24px;
+}
+
+.noki-faq-question {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.noki-faq-answer {
+  color: var(--color-text-muted, #4a5268);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  .noki-faq-main {
+    padding: 96px 18px 56px;
+  }
+}

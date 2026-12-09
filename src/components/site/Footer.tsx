@@ -66,6 +66,7 @@ export function Footer({ language }: FooterProps) {
             <div className="noki-footer-column-title">{labels.colContact}</div>
             <div className="noki-footer-links">
               <a href={localizedPath(language, "/contact")}>{labels.linkContact}</a>
+              <a href={localizedPath(language, "/faq")}>{labels.linkFaq}</a>
               <a href={localizedPath(language, "/login")}>{labels.linkLogin}</a>
             </div>
           </div>

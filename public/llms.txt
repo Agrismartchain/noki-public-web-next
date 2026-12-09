@@ -1,0 +1,39 @@
+# NOKI SERVICES
+
+> NOKI SERVICES is a Super App launched in Brazzaville, Republic of Congo
+> (Congo-Brazzaville, ISO country code CG — not the Democratic Republic of
+> the Congo). It brings taxi, taxi moto, food delivery, online groceries, a
+> marketplace and parcel delivery into one consumer app (Noki Services),
+> alongside a separate app for drivers and couriers (Noki Driver), with
+> live tracking and cash on delivery.
+
+This file lists only verified, canonical public pages of noki-services.com.
+It is supplementary context for AI assistants, not a ranking signal, and
+does not replace robots.txt or sitemap.xml.
+
+## Consumers
+
+- [Home](https://noki-services.com/fr): the NOKI SERVICES Super App — taxi, food delivery, groceries, marketplace, parcel delivery.
+- [Download](https://noki-services.com/fr/telecharger): download Noki Services (consumer app) and Noki Driver (driver app) for Android.
+- [FAQ](https://noki-services.com/fr/faq): answers to common questions about NOKI SERVICES, its apps and how to use them.
+
+## Drivers and couriers
+
+- [Drivers & couriers](https://noki-services.com/fr/chauffeurs): apply to become a partner taxi driver or courier in Brazzaville.
+
+## Business partners
+
+- [Professional space](https://noki-services.com/fr/professionnel): restaurants, supermarkets, pharmacies and sellers join NOKI.
+- [Cash-on-delivery / e-commerce operations](https://noki-services.com/fr/professionnel/cod): order, delivery and COD-collection management for merchants.
+
+## Legal
+
+- [Legal center](https://noki-services.com/legal): terms of use, terms of sale, privacy policy, cookies, merchant and driver terms (French is the authoritative legal language).
+
+## Contact
+
+- [Contact](https://noki-services.com/fr/contact)
+
+Each page above is also available at `/en/...` and `/ar/...`. No pricing,
+partner counts, user counts or unverified claims are listed here or
+anywhere on the site.

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { SITE_COPY } from "@/components/site/content";
+import { SITE_FAQ } from "@/components/site/siteFaq";
 
 import { DEFAULT_LOCALE, LOCALES, type Locale, type LocalizedRoute, localizedPath } from "./i18n";
 
@@ -24,7 +25,8 @@ export type SeoPage =
   | "vendors"
   | "drivers"
   | "driversTaxi"
-  | "driversCourier";
+  | "driversCourier"
+  | "faq";
 
 const pageRoutes = {
   home: "/",
@@ -42,6 +44,7 @@ const pageRoutes = {
   drivers: "/chauffeurs",
   driversTaxi: "/chauffeurs/taxi",
   driversCourier: "/chauffeurs/livreur",
+  faq: "/faq",
 } as const satisfies Record<SeoPage, LocalizedRoute>;
 
 const ogLocales = {
@@ -50,10 +53,14 @@ const ogLocales = {
   ar: "ar_AR",
 } as const satisfies Record<Locale, string>;
 
+// Shown on every page's share card (Open Graph/Twitter), so this has to
+// describe the actual public-facing business -- the consumer Super App and
+// its driver app -- not the old COD/e-commerce-ops positioning, which only
+// the dedicated /professionnel/cod page still legitimately describes.
 const ogImageAlt = {
-  fr: "NOKI SERVICES, plateforme de gestion des opérations e-commerce et COD",
-  en: "NOKI SERVICES, e-commerce and COD operations platform",
-  ar: "NOKI SERVICES، منصة إدارة عمليات التجارة الإلكترونية والدفع عند الاستلام",
+  fr: "NOKI SERVICES, Super App à Brazzaville : taxi, livraison de repas, courses et marketplace",
+  en: "NOKI SERVICES, the Super App in Brazzaville: taxi, food delivery, groceries and marketplace",
+  ar: "NOKI SERVICES، التطبيق الشامل في برازافيل: تاكسي وتوصيل وجبات وتسوق وسوق إلكتروني",
 } as const satisfies Record<Locale, string>;
 
 const seoCopy = {
@@ -76,19 +83,19 @@ const seoCopy = {
   },
   contact: {
     fr: {
-      title: "Contact & demande de démo | NOKI SERVICES",
+      title: "Contact | NOKI SERVICES",
       description:
-        "Contactez NOKI SERVICES pour une démonstration, une demande commerciale, une intégration API ou un partenariat autour de vos opérations e-commerce et COD.",
+        "Contactez NOKI SERVICES à Brazzaville : question sur la Super App ou l'application chauffeur, demande de partenariat commerçant, ou demande commerciale e-commerce et COD.",
     },
     en: {
-      title: "Contact & Demo Request | NOKI SERVICES",
+      title: "Contact | NOKI SERVICES",
       description:
-        "Contact NOKI SERVICES for a demo, commercial request, API integration or partnership around your e-commerce and COD operations.",
+        "Contact NOKI SERVICES in Brazzaville: a question about the Super App or the driver app, a merchant partnership request, or a commercial e-commerce and COD request.",
     },
     ar: {
-      title: "التواصل وطلب عرض توضيحي | NOKI SERVICES",
+      title: "التواصل | NOKI SERVICES",
       description:
-        "تواصل مع NOKI SERVICES لطلب عرض توضيحي أو استفسار تجاري أو تكامل API أو شراكة مرتبطة بعمليات التجارة الإلكترونية والدفع عند الاستلام.",
+        "تواصل مع NOKI SERVICES في برازافيل: سؤال عن التطبيق الشامل أو تطبيق السائق، أو طلب شراكة تجارية، أو استفسار تجاري عن التجارة الإلكترونية والدفع عند الاستلام.",
     },
   },
   register: {
@@ -286,6 +293,22 @@ const seoCopy = {
       description: "قدّم طلبك لتصبح عامل توصيل شريكًا لـ NOKI في برازافيل.",
     },
   },
+  faq: {
+    fr: {
+      title: "Questions fréquentes sur NOKI SERVICES | NOKI",
+      description:
+        "Qu'est-ce que NOKI SERVICES, comment réserver un taxi, commander un repas, télécharger Noki Services ou devenir chauffeur à Brazzaville : toutes les réponses.",
+    },
+    en: {
+      title: "Frequently asked questions about NOKI SERVICES | NOKI",
+      description:
+        "What is NOKI SERVICES, how to book a taxi, order food, download Noki Services or become a driver in Brazzaville: all the answers.",
+    },
+    ar: {
+      title: "الأسئلة الشائعة حول NOKI SERVICES | NOKI",
+      description: "ما هي NOKI SERVICES، وكيفية حجز تاكسي، وطلب وجبة، وتحميل Noki Services، أو أن تصبح سائقًا في برازافيل: كل الأجوبة.",
+    },
+  },
 } as const satisfies Record<SeoPage, Record<Locale, { title: string; description: string }>>;
 
 export function canonicalUrl(locale: Locale, page: SeoPage) {
@@ -395,6 +418,26 @@ export function faqJsonLd(locale: Locale) {
   };
 }
 
+// Ecosystem-level FAQPage for the /faq page -- kept separate from faqJsonLd
+// above (which stays tied to the COD-platform FAQ visible on
+// /professionnel/cod) so this page's structured data always matches
+// SITE_FAQ, the content it actually renders.
+export function siteFaqJsonLd(locale: Locale) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: SITE_FAQ[locale].items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  };
+}
+
 export function webPageJsonLd(locale: Locale, page: Exclude<SeoPage, "home">) {
   const copy = seoCopy[page][locale];
 
@@ -466,24 +509,20 @@ export function mobileApplicationJsonLd(locale: Locale) {
 
 // Area-served is Brazzaville -- the one city the site actually claims to
 // launch in -- never a wider claim the business hasn't made elsewhere.
+//
+// Each Service.url deliberately points at "home", not at the matching
+// /professionnel/* page: those pages recruit restaurants/supermarkets/
+// drivers as business partners, they do not describe the service to the
+// consumer who wants to order or book it. Until a dedicated consumer page
+// exists for each service, the homepage -- where the actual consumer
+// download CTA lives -- is the honest destination, not a merchant
+// recruitment form.
 export function serviceJsonLd(locale: Locale) {
-  const services: { name: Record<Locale, string>; page: SeoPage }[] = [
-    {
-      page: "restaurants",
-      name: { fr: "Livraison de repas", en: "Food delivery", ar: "توصيل الوجبات" },
-    },
-    {
-      page: "supermarkets",
-      name: { fr: "Courses et supermarchés", en: "Groceries and supermarkets", ar: "التسوق والسوبرماركت" },
-    },
-    {
-      page: "driversTaxi",
-      name: { fr: "Taxi et Taxi Moto", en: "Taxi and Taxi Moto", ar: "تاكسي وتاكسي دراجة" },
-    },
-    {
-      page: "vendors",
-      name: { fr: "Marketplace et livraison de colis", en: "Marketplace and parcel delivery", ar: "السوق وتوصيل الطرود" },
-    },
+  const services: { name: Record<Locale, string> }[] = [
+    { name: { fr: "Livraison de repas", en: "Food delivery", ar: "توصيل الوجبات" } },
+    { name: { fr: "Courses et supermarchés", en: "Groceries and supermarkets", ar: "التسوق والسوبرماركت" } },
+    { name: { fr: "Taxi et Taxi Moto", en: "Taxi and Taxi Moto", ar: "تاكسي وتاكسي دراجة" } },
+    { name: { fr: "Marketplace et livraison de colis", en: "Marketplace and parcel delivery", ar: "السوق وتوصيل الطرود" } },
   ];
 
   return services.map((service) => ({
@@ -493,7 +532,7 @@ export function serviceJsonLd(locale: Locale) {
     name: service.name[locale],
     provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
     areaServed: { "@type": "City", name: "Brazzaville" },
-    url: canonicalUrl(locale, service.page),
+    url: canonicalUrl(locale, "home"),
   }));
 }
 

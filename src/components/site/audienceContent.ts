@@ -22,6 +22,7 @@ export const AUDIENCE_COPY = {
       linkVendors: "Vendeurs",
       linkDrivers: "Chauffeurs & livreurs",
       linkContact: "Contact",
+      linkFaq: "FAQ",
       linkLogin: "Se connecter",
     },
     common: {
@@ -296,6 +297,7 @@ export const AUDIENCE_COPY = {
       linkVendors: "Sellers",
       linkDrivers: "Drivers & couriers",
       linkContact: "Contact",
+      linkFaq: "FAQ",
       linkLogin: "Sign in",
     },
     common: {
@@ -570,6 +572,7 @@ export const AUDIENCE_COPY = {
       linkVendors: "البائعون",
       linkDrivers: "السائقون وعمال التوصيل",
       linkContact: "اتصل بنا",
+      linkFaq: "الأسئلة الشائعة",
       linkLogin: "تسجيل الدخول",
     },
     common: {

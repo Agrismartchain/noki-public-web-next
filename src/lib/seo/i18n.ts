@@ -26,7 +26,8 @@ export type LocalizedRoute =
   | "/professionnel/vendeurs"
   | "/chauffeurs"
   | "/chauffeurs/taxi"
-  | "/chauffeurs/livreur";
+  | "/chauffeurs/livreur"
+  | "/faq";
 
 export function isLocale(value: string | undefined): value is Locale {
   return LOCALES.some((locale) => locale === value);
