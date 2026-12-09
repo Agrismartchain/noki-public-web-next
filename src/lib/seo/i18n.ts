@@ -27,7 +27,21 @@ export type LocalizedRoute =
   | "/chauffeurs"
   | "/chauffeurs/taxi"
   | "/chauffeurs/livreur"
-  | "/faq";
+  | "/faq"
+  | "/ecosysteme"
+  | "/services"
+  | "/services/taxi"
+  | "/services/taxi-moto"
+  | "/services/food"
+  | "/services/courses"
+  | "/services/marketplace"
+  | "/services/pharmacies"
+  | "/services/cargo"
+  | "/professionnel/ads"
+  | "/professionnel/academy"
+  | "/a-propos"
+  | "/presse"
+  | "/actualites";
 
 export function isLocale(value: string | undefined): value is Locale {
   return LOCALES.some((locale) => locale === value);

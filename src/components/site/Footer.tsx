@@ -42,6 +42,8 @@ export function Footer({ language }: FooterProps) {
             <div className="noki-footer-links">
               <a href={localizedPath(language)}>{labels.linkHome}</a>
               <a href={localizedPath(language, "/telecharger")}>{labels.linkOpenApp}</a>
+              <a href={localizedPath(language, "/services")}>{labels.linkServices}</a>
+              <a href={localizedPath(language, "/ecosysteme")}>{labels.linkEcosystem}</a>
             </div>
           </div>
 
@@ -52,6 +54,8 @@ export function Footer({ language }: FooterProps) {
               <a href={localizedPath(language, "/professionnel/cod")}>{labels.linkCod}</a>
               <a href={localizedPath(language, "/professionnel/restaurants")}>{labels.linkRestaurants}</a>
               <a href={localizedPath(language, "/professionnel/vendeurs")}>{labels.linkVendors}</a>
+              <a href={localizedPath(language, "/professionnel/ads")}>{labels.linkAds}</a>
+              <a href={localizedPath(language, "/professionnel/academy")}>{labels.linkAcademy}</a>
             </div>
           </div>
 
@@ -68,6 +72,15 @@ export function Footer({ language }: FooterProps) {
               <a href={localizedPath(language, "/contact")}>{labels.linkContact}</a>
               <a href={localizedPath(language, "/faq")}>{labels.linkFaq}</a>
               <a href={localizedPath(language, "/login")}>{labels.linkLogin}</a>
+            </div>
+          </div>
+
+          <div>
+            <div className="noki-footer-column-title">{labels.colCompany}</div>
+            <div className="noki-footer-links">
+              <a href={localizedPath(language, "/a-propos")}>{labels.linkAbout}</a>
+              <a href={localizedPath(language, "/presse")}>{labels.linkPress}</a>
+              <a href={localizedPath(language, "/actualites")}>{labels.linkNews}</a>
             </div>
           </div>
         </div>

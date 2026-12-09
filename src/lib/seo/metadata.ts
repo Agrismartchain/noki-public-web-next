@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 
 import { SITE_COPY } from "@/components/site/content";
+import { ABOUT_COPY, NEWS_COPY, PRESS_COPY } from "@/components/site/corporateContent";
+import { ECOSYSTEM_COPY } from "@/components/site/ecosystemContent";
+import { ACADEMY_COPY, ADS_COPY } from "@/components/site/professionalExtrasContent";
+import { SERVICES_COPY, SERVICE_SLUGS, type ServiceSlug } from "@/components/site/servicesContent";
 import { SITE_FAQ } from "@/components/site/siteFaq";
 
 import { DEFAULT_LOCALE, LOCALES, type Locale, type LocalizedRoute, localizedPath } from "./i18n";
@@ -26,7 +30,43 @@ export type SeoPage =
   | "drivers"
   | "driversTaxi"
   | "driversCourier"
-  | "faq";
+  | "faq"
+  | "ecosystem"
+  | "services"
+  | "serviceTaxi"
+  | "serviceTaxiMoto"
+  | "serviceFood"
+  | "serviceCourses"
+  | "serviceMarketplace"
+  | "servicePharmacies"
+  | "serviceCargo"
+  | "ads"
+  | "academy"
+  | "about"
+  | "press"
+  | "news";
+
+export type ServiceSeoPage =
+  | "serviceTaxi"
+  | "serviceTaxiMoto"
+  | "serviceFood"
+  | "serviceCourses"
+  | "serviceMarketplace"
+  | "servicePharmacies"
+  | "serviceCargo";
+
+// Maps each service slug (servicesContent.ts) onto its SeoPage key, so
+// ServiceDetailPage and its route file can build canonical URLs, Service
+// JSON-LD and breadcrumbs without duplicating the slug/route relationship.
+export const SERVICE_SEO_PAGE: Record<ServiceSlug, ServiceSeoPage> = {
+  taxi: "serviceTaxi",
+  "taxi-moto": "serviceTaxiMoto",
+  food: "serviceFood",
+  courses: "serviceCourses",
+  marketplace: "serviceMarketplace",
+  pharmacies: "servicePharmacies",
+  cargo: "serviceCargo",
+};
 
 const pageRoutes = {
   home: "/",
@@ -45,6 +85,20 @@ const pageRoutes = {
   driversTaxi: "/chauffeurs/taxi",
   driversCourier: "/chauffeurs/livreur",
   faq: "/faq",
+  ecosystem: "/ecosysteme",
+  services: "/services",
+  serviceTaxi: "/services/taxi",
+  serviceTaxiMoto: "/services/taxi-moto",
+  serviceFood: "/services/food",
+  serviceCourses: "/services/courses",
+  serviceMarketplace: "/services/marketplace",
+  servicePharmacies: "/services/pharmacies",
+  serviceCargo: "/services/cargo",
+  ads: "/professionnel/ads",
+  academy: "/professionnel/academy",
+  about: "/a-propos",
+  press: "/presse",
+  news: "/actualites",
 } as const satisfies Record<SeoPage, LocalizedRoute>;
 
 const ogLocales = {
@@ -309,6 +363,76 @@ const seoCopy = {
       description: "ما هي NOKI SERVICES، وكيفية حجز تاكسي، وطلب وجبة، وتحميل Noki Services، أو أن تصبح سائقًا في برازافيل: كل الأجوبة.",
     },
   },
+  ecosystem: {
+    fr: { title: ECOSYSTEM_COPY.fr.seoTitle, description: ECOSYSTEM_COPY.fr.seoDescription },
+    en: { title: ECOSYSTEM_COPY.en.seoTitle, description: ECOSYSTEM_COPY.en.seoDescription },
+    ar: { title: ECOSYSTEM_COPY.ar.seoTitle, description: ECOSYSTEM_COPY.ar.seoDescription },
+  },
+  services: {
+    fr: { title: "Services NOKI à Brazzaville | NOKI SERVICES", description: SERVICES_COPY.fr.hubBody },
+    en: { title: "NOKI services in Brazzaville | NOKI SERVICES", description: SERVICES_COPY.en.hubBody },
+    ar: { title: "خدمات NOKI في برازافيل | NOKI SERVICES", description: SERVICES_COPY.ar.hubBody },
+  },
+  serviceTaxi: {
+    fr: { title: SERVICES_COPY.fr.items.taxi.seoTitle, description: SERVICES_COPY.fr.items.taxi.seoDescription },
+    en: { title: SERVICES_COPY.en.items.taxi.seoTitle, description: SERVICES_COPY.en.items.taxi.seoDescription },
+    ar: { title: SERVICES_COPY.ar.items.taxi.seoTitle, description: SERVICES_COPY.ar.items.taxi.seoDescription },
+  },
+  serviceTaxiMoto: {
+    fr: { title: SERVICES_COPY.fr.items["taxi-moto"].seoTitle, description: SERVICES_COPY.fr.items["taxi-moto"].seoDescription },
+    en: { title: SERVICES_COPY.en.items["taxi-moto"].seoTitle, description: SERVICES_COPY.en.items["taxi-moto"].seoDescription },
+    ar: { title: SERVICES_COPY.ar.items["taxi-moto"].seoTitle, description: SERVICES_COPY.ar.items["taxi-moto"].seoDescription },
+  },
+  serviceFood: {
+    fr: { title: SERVICES_COPY.fr.items.food.seoTitle, description: SERVICES_COPY.fr.items.food.seoDescription },
+    en: { title: SERVICES_COPY.en.items.food.seoTitle, description: SERVICES_COPY.en.items.food.seoDescription },
+    ar: { title: SERVICES_COPY.ar.items.food.seoTitle, description: SERVICES_COPY.ar.items.food.seoDescription },
+  },
+  serviceCourses: {
+    fr: { title: SERVICES_COPY.fr.items.courses.seoTitle, description: SERVICES_COPY.fr.items.courses.seoDescription },
+    en: { title: SERVICES_COPY.en.items.courses.seoTitle, description: SERVICES_COPY.en.items.courses.seoDescription },
+    ar: { title: SERVICES_COPY.ar.items.courses.seoTitle, description: SERVICES_COPY.ar.items.courses.seoDescription },
+  },
+  serviceMarketplace: {
+    fr: { title: SERVICES_COPY.fr.items.marketplace.seoTitle, description: SERVICES_COPY.fr.items.marketplace.seoDescription },
+    en: { title: SERVICES_COPY.en.items.marketplace.seoTitle, description: SERVICES_COPY.en.items.marketplace.seoDescription },
+    ar: { title: SERVICES_COPY.ar.items.marketplace.seoTitle, description: SERVICES_COPY.ar.items.marketplace.seoDescription },
+  },
+  servicePharmacies: {
+    fr: { title: SERVICES_COPY.fr.items.pharmacies.seoTitle, description: SERVICES_COPY.fr.items.pharmacies.seoDescription },
+    en: { title: SERVICES_COPY.en.items.pharmacies.seoTitle, description: SERVICES_COPY.en.items.pharmacies.seoDescription },
+    ar: { title: SERVICES_COPY.ar.items.pharmacies.seoTitle, description: SERVICES_COPY.ar.items.pharmacies.seoDescription },
+  },
+  serviceCargo: {
+    fr: { title: SERVICES_COPY.fr.items.cargo.seoTitle, description: SERVICES_COPY.fr.items.cargo.seoDescription },
+    en: { title: SERVICES_COPY.en.items.cargo.seoTitle, description: SERVICES_COPY.en.items.cargo.seoDescription },
+    ar: { title: SERVICES_COPY.ar.items.cargo.seoTitle, description: SERVICES_COPY.ar.items.cargo.seoDescription },
+  },
+  ads: {
+    fr: { title: ADS_COPY.fr.seoTitle, description: ADS_COPY.fr.seoDescription },
+    en: { title: ADS_COPY.en.seoTitle, description: ADS_COPY.en.seoDescription },
+    ar: { title: ADS_COPY.ar.seoTitle, description: ADS_COPY.ar.seoDescription },
+  },
+  academy: {
+    fr: { title: ACADEMY_COPY.fr.seoTitle, description: ACADEMY_COPY.fr.seoDescription },
+    en: { title: ACADEMY_COPY.en.seoTitle, description: ACADEMY_COPY.en.seoDescription },
+    ar: { title: ACADEMY_COPY.ar.seoTitle, description: ACADEMY_COPY.ar.seoDescription },
+  },
+  about: {
+    fr: { title: ABOUT_COPY.fr.seoTitle, description: ABOUT_COPY.fr.seoDescription },
+    en: { title: ABOUT_COPY.en.seoTitle, description: ABOUT_COPY.en.seoDescription },
+    ar: { title: ABOUT_COPY.ar.seoTitle, description: ABOUT_COPY.ar.seoDescription },
+  },
+  press: {
+    fr: { title: PRESS_COPY.fr.seoTitle, description: PRESS_COPY.fr.seoDescription },
+    en: { title: PRESS_COPY.en.seoTitle, description: PRESS_COPY.en.seoDescription },
+    ar: { title: PRESS_COPY.ar.seoTitle, description: PRESS_COPY.ar.seoDescription },
+  },
+  news: {
+    fr: { title: NEWS_COPY.fr.seoTitle, description: NEWS_COPY.fr.seoDescription },
+    en: { title: NEWS_COPY.en.seoTitle, description: NEWS_COPY.en.seoDescription },
+    ar: { title: NEWS_COPY.ar.seoTitle, description: NEWS_COPY.ar.seoDescription },
+  },
 } as const satisfies Record<SeoPage, Record<Locale, { title: string; description: string }>>;
 
 export function canonicalUrl(locale: Locale, page: SeoPage) {
@@ -443,7 +567,7 @@ export function webPageJsonLd(locale: Locale, page: Exclude<SeoPage, "home">) {
 
   return {
     "@context": "https://schema.org",
-    "@type": page === "contact" ? "ContactPage" : "WebPage",
+    "@type": page === "contact" ? "ContactPage" : page === "about" ? "AboutPage" : "WebPage",
     name: copy.title,
     description: copy.description,
     url: canonicalUrl(locale, page),
@@ -510,30 +634,44 @@ export function mobileApplicationJsonLd(locale: Locale) {
 // Area-served is Brazzaville -- the one city the site actually claims to
 // launch in -- never a wider claim the business hasn't made elsewhere.
 //
-// Each Service.url deliberately points at "home", not at the matching
-// /professionnel/* page: those pages recruit restaurants/supermarkets/
-// drivers as business partners, they do not describe the service to the
-// consumer who wants to order or book it. Until a dedicated consumer page
-// exists for each service, the homepage -- where the actual consumer
-// download CTA lives -- is the honest destination, not a merchant
-// recruitment form.
+// Each Service.url now points at its own dedicated consumer page under
+// /services/* (servicesContent.ts), not at the homepage or a /professionnel/*
+// recruitment page: those pages recruit restaurants/supermarkets/drivers as
+// business partners, they do not describe the service to the consumer who
+// wants to order or book it.
 export function serviceJsonLd(locale: Locale) {
-  const services: { name: Record<Locale, string> }[] = [
-    { name: { fr: "Livraison de repas", en: "Food delivery", ar: "توصيل الوجبات" } },
-    { name: { fr: "Courses et supermarchés", en: "Groceries and supermarkets", ar: "التسوق والسوبرماركت" } },
-    { name: { fr: "Taxi et Taxi Moto", en: "Taxi and Taxi Moto", ar: "تاكسي وتاكسي دراجة" } },
-    { name: { fr: "Marketplace et livraison de colis", en: "Marketplace and parcel delivery", ar: "السوق وتوصيل الطرود" } },
-  ];
+  return SERVICE_SLUGS.map((slug) => {
+    const item = SERVICES_COPY[locale].items[slug];
+    const page = SERVICE_SEO_PAGE[slug];
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      serviceType: item.title,
+      name: item.title,
+      description: item.definition,
+      provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+      areaServed: { "@type": "City", name: "Brazzaville" },
+      url: canonicalUrl(locale, page),
+    };
+  });
+}
 
-  return services.map((service) => ({
+// Per-service FAQPage, matching the FAQ items actually rendered on that
+// service's own detail page (ServiceDetailPage) -- kept distinct from
+// siteFaqJsonLd (ecosystem-level /faq) and faqJsonLd (COD platform FAQ).
+export function serviceFaqJsonLd(locale: Locale, slug: ServiceSlug) {
+  const item = SERVICES_COPY[locale].items[slug];
+  if (item.faqs.length === 0) return null;
+  return {
     "@context": "https://schema.org",
-    "@type": "Service",
-    serviceType: service.name[locale],
-    name: service.name[locale],
-    provider: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
-    areaServed: { "@type": "City", name: "Brazzaville" },
-    url: canonicalUrl(locale, "home"),
-  }));
+    "@type": "FAQPage",
+    inLanguage: locale,
+    mainEntity: item.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: { "@type": "Answer", text: faq.a },
+    })),
+  };
 }
 
 export function renderJsonLd(data: unknown) {

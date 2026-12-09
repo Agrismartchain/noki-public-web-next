@@ -18,6 +18,20 @@ const INDEXABLE_ROUTES = [
   "/chauffeurs/taxi",
   "/chauffeurs/livreur",
   "/faq",
+  "/ecosysteme",
+  "/services",
+  "/services/taxi",
+  "/services/taxi-moto",
+  "/services/food",
+  "/services/courses",
+  "/services/marketplace",
+  "/services/pharmacies",
+  "/services/cargo",
+  "/professionnel/ads",
+  "/professionnel/academy",
+  "/a-propos",
+  "/presse",
+  "/actualites",
 ] as const;
 
 // Legal Center routes are not locale-prefixed: French is the authoritative

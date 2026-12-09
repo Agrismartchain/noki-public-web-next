@@ -15,6 +15,9 @@ does not replace robots.txt or sitemap.xml.
 
 - [Home](https://noki-services.com/fr): the NOKI SERVICES Super App — taxi, food delivery, groceries, marketplace, parcel delivery.
 - [Download](https://noki-services.com/fr/telecharger): download Noki Services (consumer app) and Noki Driver (driver app) for Android.
+- [Services](https://noki-services.com/fr/services): every NOKI service in Brazzaville.
+- [Taxi](https://noki-services.com/fr/services/taxi), [Taxi Moto](https://noki-services.com/fr/services/taxi-moto), [Food delivery](https://noki-services.com/fr/services/food), [Groceries](https://noki-services.com/fr/services/courses), [Marketplace](https://noki-services.com/fr/services/marketplace), [Pharmacies](https://noki-services.com/fr/services/pharmacies), [Cargo / parcels](https://noki-services.com/fr/services/cargo).
+- [Ecosystem](https://noki-services.com/fr/ecosysteme): how consumers, drivers, merchants and advertising fit together.
 - [FAQ](https://noki-services.com/fr/faq): answers to common questions about NOKI SERVICES, its apps and how to use them.
 
 ## Drivers and couriers
@@ -25,6 +28,14 @@ does not replace robots.txt or sitemap.xml.
 
 - [Professional space](https://noki-services.com/fr/professionnel): restaurants, supermarkets, pharmacies and sellers join NOKI.
 - [Cash-on-delivery / e-commerce operations](https://noki-services.com/fr/professionnel/cod): order, delivery and COD-collection management for merchants.
+- [NOKI Ads](https://noki-services.com/fr/professionnel/ads): promote a listed business to consumers.
+- [NOKI Academy](https://noki-services.com/fr/professionnel/academy): onboarding support for partner drivers, couriers and merchants.
+
+## Company
+
+- [About](https://noki-services.com/fr/a-propos): what NOKI SERVICES is and the services available at launch.
+- [Press](https://noki-services.com/fr/presse): factual company identity for journalists and media.
+- [News](https://noki-services.com/fr/actualites): official NOKI SERVICES announcements.
 
 ## Legal
 

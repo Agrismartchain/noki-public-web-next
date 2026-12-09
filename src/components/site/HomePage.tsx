@@ -27,6 +27,7 @@ export function HomePage({ superAppUrl, driverAppUrl }: HomePageProps) {
     { key: "usages", label: labels.usagesKicker, href: "#usages" },
     { key: "professional", label: labels.entryPro.title, href: localizedPath(language, "/professionnel") },
     { key: "drivers", label: labels.entryDriver.title, href: localizedPath(language, "/chauffeurs") },
+    { key: "ecosystem", label: SITE_COPY[language].nav.about, href: localizedPath(language, "/ecosysteme") },
     { key: "contact", label: SITE_COPY[language].nav.contact, href: localizedPath(language, "/contact") },
   ];
 

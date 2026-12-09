@@ -25,6 +25,8 @@ export function ProfessionalHub() {
     { key: "supermarkets", ...labels.cards.supermarkets, href: localizedPath(language, "/professionnel/supermarches") },
     { key: "pharmacies", ...labels.cards.pharmacies, href: localizedPath(language, "/professionnel/pharmacies") },
     { key: "vendors", ...labels.cards.vendors, href: localizedPath(language, "/professionnel/vendeurs") },
+    { key: "ads", ...labels.cards.ads, href: localizedPath(language, "/professionnel/ads") },
+    { key: "academy", ...labels.cards.academy, href: localizedPath(language, "/professionnel/academy") },
   ];
 
   return (
