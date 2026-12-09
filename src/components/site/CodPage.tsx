@@ -17,7 +17,7 @@ import { ModulesShowcase } from "@/components/site/ModulesShowcase";
 import { SecurityGovernance } from "@/components/site/SecurityGovernance";
 import { SITE_COPY } from "@/components/site/content";
 import { WhyNoki } from "@/components/site/WhyNoki";
-import { codSectionHref, localizedPath } from "@/lib/seo/i18n";
+import { localizedPath } from "@/lib/seo/i18n";
 
 // The COD/merchant operations platform pitch, formerly the public home page.
 // Reuses the same section components and copy (SITE_COPY), now reached from
@@ -27,12 +27,13 @@ export function CodPage() {
   const nav = SITE_COPY[language].nav;
   const common = AUDIENCE_COPY[language].common;
 
+  // Real cross-site destinations, like every other page's header -- this
+  // page used to be the whole site, but it's a sub-page now, so its nav
+  // must leave it (previously these were same-page "#id" anchors, which
+  // left every item stuck on this page no matter which one was clicked).
   const links = [
-    { key: "home", label: nav.home, href: codSectionHref(language, "top") },
-    { key: "services", label: nav.services, href: codSectionHref(language, "modules") },
-    { key: "how", label: nav.how, href: codSectionHref(language, "cycle") },
-    { key: "tools", label: nav.tools, href: codSectionHref(language, "ia") },
-    { key: "about", label: nav.about, href: codSectionHref(language, "securite") },
+    { key: "home", label: nav.home, href: localizedPath(language) },
+    { key: "professional", label: nav.about, href: localizedPath(language, "/professionnel") },
     { key: "contact", label: nav.contact, href: localizedPath(language, "/contact") },
   ];
 
@@ -41,7 +42,7 @@ export function CodPage() {
       <Header
         language={language}
         onLanguageChange={setLanguage}
-        brandHref={localizedPath(language, "/professionnel/cod")}
+        brandHref={localizedPath(language)}
         links={links}
         primaryCta={{ label: nav.cta, href: localizedPath(language, "/register") }}
         secondaryCta={{ label: nav.login, href: localizedPath(language, "/login") }}
