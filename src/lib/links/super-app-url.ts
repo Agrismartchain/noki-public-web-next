@@ -13,3 +13,17 @@ export function resolveSuperAppUrl(): string | null {
     return null;
   }
 }
+
+// Same pattern, for the driver app ("Noki Driver"). Kept as a distinct
+// variable from NOKI_SUPER_APP_URL so the two APKs can be hosted and
+// activated independently of one another.
+export function resolveDriverAppUrl(): string | null {
+  const raw = process.env.NOKI_DRIVER_APP_URL?.trim();
+  if (!raw) return null;
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.href : null;
+  } catch {
+    return null;
+  }
+}

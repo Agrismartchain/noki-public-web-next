@@ -5,7 +5,7 @@ import { SITE_COPY } from "@/components/site/content";
 import { DEFAULT_LOCALE, LOCALES, type Locale, type LocalizedRoute, localizedPath } from "./i18n";
 
 export const SITE_URL = "https://noki-services.com";
-export const SITE_NAME = "NOKI Service";
+export const SITE_NAME = "NOKI SERVICES";
 export const OG_IMAGE_PATH = "/og/noki-service-og-1200x630.png";
 export const LOGO_PATH = "/assets/brand/noki-logo-yellow.png";
 
@@ -15,6 +15,7 @@ export type SeoPage =
   | "register"
   | "login"
   | "app"
+  | "download"
   | "professional"
   | "cod"
   | "restaurants"
@@ -31,6 +32,7 @@ const pageRoutes = {
   register: "/register",
   login: "/login",
   app: "/app",
+  download: "/telecharger",
   professional: "/professionnel",
   cod: "/professionnel/cod",
   restaurants: "/professionnel/restaurants",
@@ -49,9 +51,9 @@ const ogLocales = {
 } as const satisfies Record<Locale, string>;
 
 const ogImageAlt = {
-  fr: "NOKI Service, plateforme de gestion des opérations e-commerce et COD",
-  en: "NOKI Service, e-commerce and COD operations platform",
-  ar: "NOKI Service، منصة إدارة عمليات التجارة الإلكترونية والدفع عند الاستلام",
+  fr: "NOKI SERVICES, plateforme de gestion des opérations e-commerce et COD",
+  en: "NOKI SERVICES, e-commerce and COD operations platform",
+  ar: "NOKI SERVICES، منصة إدارة عمليات التجارة الإلكترونية والدفع عند الاستلام",
 } as const satisfies Record<Locale, string>;
 
 const seoCopy = {
@@ -74,50 +76,50 @@ const seoCopy = {
   },
   contact: {
     fr: {
-      title: "Contact & demande de démo | NOKI Service",
+      title: "Contact & demande de démo | NOKI SERVICES",
       description:
-        "Contactez NOKI Service pour une démonstration, une demande commerciale, une intégration API ou un partenariat autour de vos opérations e-commerce et COD.",
+        "Contactez NOKI SERVICES pour une démonstration, une demande commerciale, une intégration API ou un partenariat autour de vos opérations e-commerce et COD.",
     },
     en: {
-      title: "Contact & Demo Request | NOKI Service",
+      title: "Contact & Demo Request | NOKI SERVICES",
       description:
-        "Contact NOKI Service for a demo, commercial request, API integration or partnership around your e-commerce and COD operations.",
+        "Contact NOKI SERVICES for a demo, commercial request, API integration or partnership around your e-commerce and COD operations.",
     },
     ar: {
-      title: "التواصل وطلب عرض توضيحي | NOKI Service",
+      title: "التواصل وطلب عرض توضيحي | NOKI SERVICES",
       description:
-        "تواصل مع NOKI Service لطلب عرض توضيحي أو استفسار تجاري أو تكامل API أو شراكة مرتبطة بعمليات التجارة الإلكترونية والدفع عند الاستلام.",
+        "تواصل مع NOKI SERVICES لطلب عرض توضيحي أو استفسار تجاري أو تكامل API أو شراكة مرتبطة بعمليات التجارة الإلكترونية والدفع عند الاستلام.",
     },
   },
   register: {
     fr: {
-      title: "Inscription e-commerçant | NOKI Service",
+      title: "Inscription e-commerçant | NOKI SERVICES",
       description:
-        "Déposez votre demande d’inscription e-commerçant et présentez vos opérations, volumes, besoins logistiques, COD et intégrations à NOKI Service.",
+        "Déposez votre demande d’inscription e-commerçant et présentez vos opérations, volumes, besoins logistiques, COD et intégrations à NOKI SERVICES.",
     },
     en: {
-      title: "Merchant Registration | NOKI Service",
+      title: "Merchant Registration | NOKI SERVICES",
       description:
         "Submit your merchant registration request and provide details about your operations, volumes, delivery, COD and integration needs.",
     },
     ar: {
-      title: "تسجيل التاجر الإلكتروني | NOKI Service",
+      title: "تسجيل التاجر الإلكتروني | NOKI SERVICES",
       description:
         "أرسل طلب تسجيل التاجر الإلكتروني وقدم معلومات عن عملياتك وحجم الطلبات والتوصيل والدفع عند الاستلام واحتياجات التكامل.",
     },
   },
   login: {
     fr: {
-      title: "Connexion | NOKI Service",
-      description: "Interface de connexion marchand NOKI Service.",
+      title: "Connexion | NOKI SERVICES",
+      description: "Interface de connexion marchand NOKI SERVICES.",
     },
     en: {
-      title: "Sign in | NOKI Service",
-      description: "NOKI Service merchant sign-in interface.",
+      title: "Sign in | NOKI SERVICES",
+      description: "NOKI SERVICES merchant sign-in interface.",
     },
     ar: {
-      title: "تسجيل الدخول | NOKI Service",
-      description: "واجهة تسجيل دخول التاجر إلى NOKI Service.",
+      title: "تسجيل الدخول | NOKI SERVICES",
+      description: "واجهة تسجيل دخول التاجر إلى NOKI SERVICES.",
     },
   },
   app: {
@@ -136,35 +138,51 @@ const seoCopy = {
       description: "افتح أو حمّل تطبيق NOKI الشامل في برازافيل: اطلب، تتبع توصيلك مباشرة، ادفع عند الاستلام.",
     },
   },
+  download: {
+    fr: {
+      title: "Télécharger Noki Services et Noki Driver | NOKI SERVICES",
+      description:
+        "Téléchargez Noki Services (application cliente) et Noki Driver (chauffeurs & livreurs), les deux applications Android NOKI SERVICES pour Brazzaville.",
+    },
+    en: {
+      title: "Download Noki Services and Noki Driver | NOKI SERVICES",
+      description:
+        "Download Noki Services (customer app) and Noki Driver (drivers & couriers app), NOKI SERVICES' two Android apps for Brazzaville.",
+    },
+    ar: {
+      title: "تحميل Noki Services وNoki Driver | NOKI SERVICES",
+      description: "حمّل Noki Services (تطبيق العملاء) وNoki Driver (تطبيق السائقين وعمال التوصيل)، تطبيقا NOKI SERVICES لنظام أندرويد في برازافيل.",
+    },
+  },
   professional: {
     fr: {
-      title: "Espace professionnel | NOKI Service",
+      title: "Espace professionnel | NOKI SERVICES",
       description:
         "Restaurants, supermarchés, pharmacies et vendeurs : rejoignez NOKI pour la livraison, le paiement à la livraison et la gestion de vos opérations.",
     },
     en: {
-      title: "Professional space | NOKI Service",
+      title: "Professional space | NOKI SERVICES",
       description:
         "Restaurants, supermarkets, pharmacies and sellers: join NOKI for delivery, cash on delivery and operations management.",
     },
     ar: {
-      title: "فضاء المحترفين | NOKI Service",
+      title: "فضاء المحترفين | NOKI SERVICES",
       description: "المطاعم والمتاجر والصيدليات والبائعون: انضموا إلى NOKI للتوصيل والدفع عند الاستلام وإدارة عملياتكم.",
     },
   },
   cod: {
     fr: {
-      title: "NOKI Service | Gestion COD & opérations e-commerce en Afrique",
+      title: "NOKI SERVICES | Gestion COD & opérations e-commerce en Afrique",
       description:
         "Centralisez commandes, confirmation, stock, livraison, encaissement COD, reversements et gouvernance sur une plateforme pensée pour les opérations e-commerce en Afrique.",
     },
     en: {
-      title: "NOKI Service | COD & E-commerce Operations in Africa",
+      title: "NOKI SERVICES | COD & E-commerce Operations in Africa",
       description:
         "Centralize orders, confirmation, inventory, delivery, COD collection, settlements and governance on one platform built for e-commerce operations in Africa.",
     },
     ar: {
-      title: "NOKI Service | إدارة الدفع عند الاستلام وعمليات التجارة الإلكترونية في أفريقيا",
+      title: "NOKI SERVICES | إدارة الدفع عند الاستلام وعمليات التجارة الإلكترونية في أفريقيا",
       description:
         "منصة موحدة لإدارة الطلبات والتأكيد والمخزون والتوصيل وتحصيل الدفع عند الاستلام والتسويات والحوكمة لعمليات التجارة الإلكترونية في أفريقيا.",
     },

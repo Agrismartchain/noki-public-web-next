@@ -8,6 +8,7 @@ const INDEXABLE_ROUTES = [
   "/contact",
   "/register",
   "/app",
+  "/telecharger",
   "/professionnel",
   "/professionnel/cod",
   "/professionnel/restaurants",

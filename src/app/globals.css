@@ -4284,6 +4284,14 @@ html[data-lang="ar"] .noki-login-visual {
     display: none;
   }
 
+  /* Download CTA stays reachable without opening the menu or scrolling,
+     per the brief's "no scroll to download, even on mobile" requirement. */
+  .noki-header-cta-pinned {
+    display: inline-flex;
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
   .noki-hero {
     grid-template-columns: 1fr;
     gap: 44px;
@@ -4293,6 +4301,35 @@ html[data-lang="ar"] .noki-login-visual {
 
   .noki-hero-title {
     font-size: 44px;
+  }
+
+  .noki-superhero {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    padding-right: 24px;
+    padding-left: 24px;
+    text-align: center;
+  }
+
+  .noki-superhero-copy {
+    align-items: center;
+  }
+
+  .noki-superhero-actions,
+  .noki-superhero-downloads {
+    justify-content: center;
+  }
+
+  .noki-superhero-title {
+    font-size: 38px;
+  }
+
+  .noki-superhero-visual {
+    order: -1;
+  }
+
+  .noki-superhero-screen {
+    width: 46%;
   }
 
   .noki-why {
@@ -4748,17 +4785,22 @@ html[data-lang="ar"] .noki-login-visual {
 
 .noki-superhero {
   position: relative;
-  max-width: 880px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 56px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 120px 40px 80px;
-  text-align: center;
+  padding: 110px 40px 80px;
+  text-align: start;
 }
 
 .noki-superhero-copy {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  min-width: 0;
 }
 
 .noki-superhero-badge {
@@ -4799,8 +4841,90 @@ html[data-lang="ar"] .noki-login-visual {
 .noki-superhero-actions {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 14px;
+  margin-bottom: 30px;
+}
+
+.noki-superhero-downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.noki-superhero-download-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 1px solid var(--color-divider);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.noki-superhero-download-badge:hover {
+  border-color: var(--color-accent);
+}
+
+.noki-superhero-download-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border-radius: 9px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+.noki-superhero-download-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.noki-superhero-download-text small {
+  color: rgba(238, 241, 250, 0.6);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.noki-superhero-download-text strong {
+  font-family: var(--active-font-heading);
+  font-size: 14.5px;
+}
+
+.noki-superhero-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+}
+
+.noki-superhero-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.noki-superhero-screen {
+  position: absolute;
+  bottom: -34px;
+  right: -16px;
+  width: 42%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(5, 8, 16, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .noki-usages,
@@ -4967,6 +5091,215 @@ html[data-lang="ar"] .noki-login-visual {
   color: rgba(238, 241, 250, 0.72);
   font-size: 14px;
   line-height: 1.5;
+}
+
+.noki-download {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 90px 40px 100px;
+}
+
+.noki-download h6 {
+  margin: 0 0 10px;
+  color: var(--color-cyan);
+  font-family: var(--active-font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.noki-download h1 {
+  margin: 0 0 16px;
+  font-family: var(--active-font-heading);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.noki-download-intro {
+  max-width: 640px;
+  margin: 0 0 8px;
+  color: rgba(238, 241, 250, 0.78);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.noki-download-note {
+  margin: 0 0 44px;
+  color: rgba(238, 241, 250, 0.55);
+  font-size: 13.5px;
+}
+
+.noki-download-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 26px;
+}
+
+.noki-download-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-divider);
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.noki-download-card-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 28px 28px 0;
+  background: linear-gradient(180deg, rgba(255, 213, 0, 0.1), transparent 70%);
+}
+
+.noki-download-card-visual img {
+  width: 56%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(5, 8, 16, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.noki-download-card[data-app="driver"] .noki-download-card-visual img {
+  width: 100%;
+  max-width: none;
+  border-radius: 14px;
+  object-fit: cover;
+  aspect-ratio: 16 / 9;
+}
+
+.noki-download-card-body {
+  padding: 28px 30px 32px;
+}
+
+.noki-download-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.noki-download-card-icon {
+  border-radius: 10px;
+}
+
+.noki-download-card-head h2 {
+  margin: 0;
+  font-family: var(--active-font-heading);
+  font-size: 22px;
+}
+
+.noki-download-card-tagline {
+  margin: 2px 0 0;
+  color: var(--color-accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.noki-download-card-audience {
+  margin: 0 0 10px;
+  color: rgba(238, 241, 250, 0.55);
+  font-size: 13.5px;
+}
+
+.noki-download-card-desc {
+  margin: 0 0 16px;
+  color: rgba(238, 241, 250, 0.78);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.noki-download-card-usecases {
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.noki-download-card-usecases li {
+  position: relative;
+  padding-inline-start: 20px;
+  color: rgba(238, 241, 250, 0.82);
+  font-size: 14px;
+}
+
+.noki-download-card-usecases li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.noki-download-cta {
+  display: inline-flex;
+  width: 100%;
+  justify-content: center;
+  padding: 15px 26px;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--active-font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(255, 213, 0, 0.22);
+}
+
+.noki-download-cta-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-divider);
+  box-shadow: none;
+}
+
+.noki-download-pending-title {
+  margin: 0 0 6px;
+  font-family: var(--active-font-heading);
+  font-size: 14.5px;
+}
+
+.noki-download-pending-body {
+  margin: 0 0 16px;
+  color: rgba(238, 241, 250, 0.65);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.noki-download-install {
+  margin-top: 56px;
+  padding: 30px;
+  border: 1px solid var(--color-divider);
+  border-radius: 16px;
+  background: var(--color-surface);
+}
+
+.noki-download-install h3 {
+  margin: 6px 0 16px;
+  font-family: var(--active-font-heading);
+  font-size: 19px;
+}
+
+.noki-download-install ol {
+  margin: 0;
+  padding-inline-start: 20px;
+  color: rgba(238, 241, 250, 0.78);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .noki-download-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 .noki-hub-card span {

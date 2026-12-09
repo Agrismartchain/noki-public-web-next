@@ -236,7 +236,7 @@ export const SITE_COPY: Record<
       title: "Le paiement à la livraison mérite",
       titleAccent: "une plateforme à la hauteur de sa complexité.",
       body:
-        "Confirmer une commande, sécuriser un stock, coordonner une livraison et réconcilier du cash impliquent aujourd'hui des outils dispersés. NOKI Service centralise ce cycle dans une architecture adaptable, avec une gouvernance claire.",
+        "Confirmer une commande, sécuriser un stock, coordonner une livraison et réconcilier du cash impliquent aujourd'hui des outils dispersés. NOKI SERVICES centralise ce cycle dans une architecture adaptable, avec une gouvernance claire.",
       badge: "✓ Sup.",
       ringCenter: "étapes clés\ncouvertes",
       barTitle: "Pilotage — avant / après NOKI",
@@ -500,12 +500,12 @@ export const SITE_COPY: Record<
       title: "Tout ce que vous devez savoir",
       titleAccent: "avant de commencer.",
       body:
-        "Les questions les plus posées par les équipes qui découvrent NOKI Service. Votre question n'y figure pas ? Notre équipe reste joignable.",
+        "Les questions les plus posées par les équipes qui découvrent NOKI SERVICES. Votre question n'y figure pas ? Notre équipe reste joignable.",
       more: "Encore des questions ?",
       talk: "Parler à notre équipe →",
       items: [
         {
-          q: "Faut-il des compétences techniques pour utiliser NOKI Service ?",
+          q: "Faut-il des compétences techniques pour utiliser NOKI SERVICES ?",
           a: "Non. La plateforme est pensée pour les équipes opérationnelles, pas pour des développeurs : configuration guidée, interface simple, sans ligne de code.",
         },
         {
@@ -518,7 +518,7 @@ export const SITE_COPY: Record<
         },
         {
           q: "Quels moyens de paiement et transporteurs sont pris en charge ?",
-          a: "NOKI Service est pensé pour le paiement à la livraison et s'articule avec vos partenaires de livraison actuels ; le périmètre exact est défini selon votre marché.",
+          a: "NOKI SERVICES est pensé pour le paiement à la livraison et s'articule avec vos partenaires de livraison actuels ; le périmètre exact est défini selon votre marché.",
         },
         {
           q: "Que se passe-t-il si je souhaite arrêter d'utiliser la plateforme ?",
@@ -554,7 +554,7 @@ export const SITE_COPY: Record<
       ],
     },
     ctaFinal: {
-      title: "Découvrez ce que NOKI Service permet de piloter.",
+      title: "Découvrez ce que NOKI SERVICES permet de piloter.",
       body: "Inscrivez-vous pour découvrir comment la plateforme s'adapte à votre cycle opérationnel.",
       cta1: "S'inscrire maintenant",
       cta2: "Contacter l'équipe",
@@ -572,11 +572,11 @@ export const SITE_COPY: Record<
       linkContact: "Contact",
       linkSignup: "S'inscrire maintenant",
       linkLogin: "Se connecter",
-      copyright: "© 2026 NOKI Service. Tous droits réservés.",
+      copyright: "© {year} NOKI SERVICES. Tous droits réservés.",
       designed: "Conçu pour une gouvernance opérationnelle claire.",
     },
     chat: {
-      greeting: "Bonjour, je suis Idjor. Comment puis-je vous aider à comprendre la plateforme NOKI Service ?",
+      greeting: "Bonjour, je suis Idjor. Comment puis-je vous aider à comprendre la plateforme NOKI SERVICES ?",
       placeholder: "Posez votre question…",
       assistantLabel: "Assistant NOKI",
       typing: "Idjor rédige une réponse…",
@@ -608,7 +608,7 @@ export const SITE_COPY: Record<
       title: "Cash on delivery deserves",
       titleAccent: "a platform equal to its complexity.",
       body:
-        "Confirming an order, securing stock, coordinating delivery and reconciling cash today mean scattered tools. NOKI Service centralizes this cycle in an adaptable architecture, with clear governance.",
+        "Confirming an order, securing stock, coordinating delivery and reconciling cash today mean scattered tools. NOKI SERVICES centralizes this cycle in an adaptable architecture, with clear governance.",
       badge: "✓ Sup.",
       ringCenter: "key stages\ncovered",
       barTitle: "Operations — before / after NOKI",
@@ -842,12 +842,12 @@ export const SITE_COPY: Record<
       kicker: "Frequently asked questions",
       title: "Everything you need to know",
       titleAccent: "before getting started.",
-      body: "The most common questions from teams discovering NOKI Service. Don't see yours? Our team is reachable.",
+      body: "The most common questions from teams discovering NOKI SERVICES. Don't see yours? Our team is reachable.",
       more: "More questions?",
       talk: "Talk to our team →",
       items: [
         {
-          q: "Do I need technical skills to use NOKI Service?",
+          q: "Do I need technical skills to use NOKI SERVICES?",
           a: "No. The platform is built for operational teams, not developers: guided setup, simple interface, no code required.",
         },
         {
@@ -860,7 +860,7 @@ export const SITE_COPY: Record<
         },
         {
           q: "Which payment methods and carriers are supported?",
-          a: "NOKI Service is built for cash on delivery and works alongside your current delivery partners; exact scope is defined per market.",
+          a: "NOKI SERVICES is built for cash on delivery and works alongside your current delivery partners; exact scope is defined per market.",
         },
         {
           q: "What happens if I want to stop using the platform?",
@@ -896,7 +896,7 @@ export const SITE_COPY: Record<
       ],
     },
     ctaFinal: {
-      title: "See what NOKI Service lets you run.",
+      title: "See what NOKI SERVICES lets you run.",
       body: "Sign up to see how the platform adapts to your operational cycle.",
       cta1: "Sign up now",
       cta2: "Contact the team",
@@ -914,11 +914,11 @@ export const SITE_COPY: Record<
       linkContact: "Contact",
       linkSignup: "Sign up now",
       linkLogin: "Sign in",
-      copyright: "© 2026 NOKI Service. All rights reserved.",
+      copyright: "© {year} NOKI SERVICES. All rights reserved.",
       designed: "Built for clear operational governance.",
     },
     chat: {
-      greeting: "Hi, I'm Idjor. How can I help you understand the NOKI Service platform?",
+      greeting: "Hi, I'm Idjor. How can I help you understand the NOKI SERVICES platform?",
       placeholder: "Ask a question…",
       assistantLabel: "NOKI Assistant",
       typing: "Idjor is typing a reply…",
@@ -950,7 +950,7 @@ export const SITE_COPY: Record<
       title: "الدفع عند الاستلام يستحق",
       titleAccent: "منصة بمستوى تعقيده.",
       body:
-        "تأكيد طلب، تأمين مخزون، تنسيق توصيل، وتسوية النقد تتطلب اليوم أدوات متفرقة. تعمل NOKI Service على مركزة هذه الدورة ضمن بنية قابلة للتكيّف، بحوكمة واضحة.",
+        "تأكيد طلب، تأمين مخزون، تنسيق توصيل، وتسوية النقد تتطلب اليوم أدوات متفرقة. تعمل NOKI SERVICES على مركزة هذه الدورة ضمن بنية قابلة للتكيّف، بحوكمة واضحة.",
       badge: "✓ إشراف",
       ringCenter: "مراحل أساسية\nمغطاة",
       barTitle: "القيادة التشغيلية — قبل / بعد NOKI",
@@ -1184,12 +1184,12 @@ export const SITE_COPY: Record<
       kicker: "الأسئلة الشائعة",
       title: "كل ما تحتاج معرفته",
       titleAccent: "قبل البدء.",
-      body: "أكثر الأسئلة شيوعًا من الفرق التي تكتشف NOKI Service. سؤالك غير موجود؟ فريقنا متاح للتواصل.",
+      body: "أكثر الأسئلة شيوعًا من الفرق التي تكتشف NOKI SERVICES. سؤالك غير موجود؟ فريقنا متاح للتواصل.",
       more: "أسئلة أخرى؟",
       talk: "تحدث مع فريقنا ←",
       items: [
         {
-          q: "هل أحتاج إلى مهارات تقنية لاستخدام NOKI Service؟",
+          q: "هل أحتاج إلى مهارات تقنية لاستخدام NOKI SERVICES؟",
           a: "لا. المنصة مصمّمة للفرق التشغيلية، وليس للمطورين: إعداد موجّه، واجهة بسيطة، دون أي كتابة أكواد.",
         },
         {
@@ -1202,7 +1202,7 @@ export const SITE_COPY: Record<
         },
         {
           q: "ما هي وسائل الدفع وشركات التوصيل المدعومة؟",
-          a: "صُمّمت NOKI Service للدفع عند الاستلام وتتكامل مع شركاء التوصيل الحاليين لديكم؛ يُحدَّد النطاق الدقيق حسب سوقكم.",
+          a: "صُمّمت NOKI SERVICES للدفع عند الاستلام وتتكامل مع شركاء التوصيل الحاليين لديكم؛ يُحدَّد النطاق الدقيق حسب سوقكم.",
         },
         {
           q: "ماذا يحدث إذا رغبت في التوقف عن استخدام المنصة؟",
@@ -1238,7 +1238,7 @@ export const SITE_COPY: Record<
       ],
     },
     ctaFinal: {
-      title: "اكتشف ما يمكن لـ NOKI Service أن يديره لك.",
+      title: "اكتشف ما يمكن لـ NOKI SERVICES أن يديره لك.",
       body: "سجّل لتكتشف كيف تتكيّف المنصة مع دورتك التشغيلية.",
       cta1: "سجّل الآن",
       cta2: "تواصل مع الفريق",
@@ -1256,11 +1256,11 @@ export const SITE_COPY: Record<
       linkContact: "اتصل بنا",
       linkSignup: "سجّل الآن",
       linkLogin: "تسجيل الدخول",
-      copyright: "© 2026 NOKI Service. جميع الحقوق محفوظة.",
+      copyright: "© {year} NOKI SERVICES. جميع الحقوق محفوظة.",
       designed: "مصمّمة لحوكمة تشغيلية واضحة.",
     },
     chat: {
-      greeting: "مرحبًا، أنا إيدجور. كيف يمكنني مساعدتك على فهم منصة NOKI Service؟",
+      greeting: "مرحبًا، أنا إيدجور. كيف يمكنني مساعدتك على فهم منصة NOKI SERVICES؟",
       placeholder: "اطرح سؤالك…",
       assistantLabel: "مساعد NOKI",
       typing: "إيدجور يكتب ردًا…",

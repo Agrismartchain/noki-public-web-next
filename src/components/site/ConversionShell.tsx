@@ -29,7 +29,7 @@ export function ConversionShell({ mode, kicker, title, body, benefits, aside, ch
   return (
     <div className="noki-conversion-page" data-mode={mode} dir={direction}>
       <header className="noki-conversion-topbar">
-        <Link className="noki-conversion-brand" href={localizedPath(language)} aria-label="NOKI Service">
+        <Link className="noki-conversion-brand" href={localizedPath(language)} aria-label="NOKI SERVICES">
           <Image src="/assets/brand/noki-logo-yellow.png" alt="" width={38} height={38} priority unoptimized />
           <span>
             <strong>NOKI</strong> SERVICE
@@ -61,7 +61,7 @@ export function ConversionShell({ mode, kicker, title, body, benefits, aside, ch
           <aside className="noki-conversion-side">
             <div className="noki-conversion-side-glow" aria-hidden="true" />
             <div className="noki-conversion-side-logo">
-              <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI Service" width={82} height={82} priority unoptimized />
+              <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI SERVICES" width={82} height={82} priority unoptimized />
             </div>
             {kicker ? <p className="noki-conversion-kicker">{kicker}</p> : null}
             <h1 id={`noki-${mode}-title`}>{title}</h1>

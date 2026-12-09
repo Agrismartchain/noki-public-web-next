@@ -29,7 +29,7 @@ export function Footer({ language }: FooterProps) {
               <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI" width={36} height={36} />
             </div>
             <div className="noki-footer-wordmark">
-              <span>NOKI</span> <span>SERVICE</span>
+              <span>NOKI</span> <span>SERVICES</span>
             </div>
           </div>
           <p>{labels.tagline}</p>
@@ -72,7 +72,7 @@ export function Footer({ language }: FooterProps) {
       </div>
 
       <div className="noki-footer-bottom">
-        <span>{siteLabels.copyright}</span>
+        <span>{siteLabels.copyright.replace("{year}", String(new Date().getFullYear()))}</span>
         <span>{labels.designed}</span>
       </div>
     </footer>

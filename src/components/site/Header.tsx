@@ -25,7 +25,7 @@ const ARIA_COPY = {
 } as const satisfies Record<Language, Record<string, string>>;
 
 export type HeaderLink = { key: string; label: string; href: string };
-export type HeaderCta = { label: string; href: string };
+export type HeaderCta = { label: string; href: string; pinned?: boolean };
 
 type HeaderProps = {
   language: Language;
@@ -106,7 +106,10 @@ export function Header({ language, onLanguageChange, brandHref, links, primaryCt
           </a>
         ) : null}
 
-        <a className="noki-header-cta" href={primaryCta.href}>
+        <a
+          className={primaryCta.pinned ? "noki-header-cta noki-header-cta-pinned" : "noki-header-cta"}
+          href={primaryCta.href}
+        >
           {primaryCta.label}
         </a>
 

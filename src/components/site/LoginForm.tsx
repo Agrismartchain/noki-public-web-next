@@ -35,7 +35,7 @@ export function LoginForm({ portalUrl }: { portalUrl: string | null }) {
       <section className="noki-login-visual" aria-label={local.eyebrow}>
         <div className="noki-login-visual-glow" aria-hidden="true" />
         <div className="noki-login-brand-block">
-          <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI Service" width={86} height={86} priority unoptimized />
+          <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI SERVICES" width={86} height={86} priority unoptimized />
           <span>{local.eyebrow}</span>
           <h1>{copy.login.title}</h1>
           <p>{copy.login.body}</p>
@@ -63,7 +63,7 @@ export function LoginForm({ portalUrl }: { portalUrl: string | null }) {
 
         <div className="noki-login-card">
           <div className="noki-login-card-logo">
-            <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI Service" width={46} height={46} unoptimized />
+            <Image src="/assets/brand/noki-logo-yellow.png" alt="NOKI SERVICES" width={46} height={46} unoptimized />
           </div>
           <h2 id="noki-login-title">{copy.login.cardTitle}</h2>
           {portalUrl ? (

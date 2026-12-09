@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "NOKI Service",
+    name: "NOKI SERVICES",
     short_name: "NOKI",
     description: "COD and e-commerce operations platform for Africa.",
     start_url: "/fr",

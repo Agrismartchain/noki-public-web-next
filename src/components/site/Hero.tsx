@@ -50,7 +50,7 @@ export function Hero({ language }: HeroProps) {
         <Image
           className="noki-hero-dashboard"
           src="/assets/hero/hero-dashboard.png"
-          alt="NOKI Service"
+          alt="NOKI SERVICES"
           width={1448}
           height={1086}
           priority

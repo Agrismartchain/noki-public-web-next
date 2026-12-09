@@ -12,11 +12,14 @@ import { localizedPath } from "@/lib/seo/i18n";
 
 type HomePageProps = {
   superAppUrl: string | null;
+  driverAppUrl: string | null;
 };
 
-export function HomePage({ superAppUrl }: HomePageProps) {
+export function HomePage({ superAppUrl, driverAppUrl }: HomePageProps) {
   const { language, setLanguage } = useSiteLanguage();
   const labels = AUDIENCE_COPY[language].superApp;
+
+  const downloadLabels = AUDIENCE_COPY[language].download;
 
   const links = [
     { key: "usages", label: labels.usagesKicker, href: "#usages" },
@@ -25,7 +28,12 @@ export function HomePage({ superAppUrl }: HomePageProps) {
     { key: "contact", label: SITE_COPY[language].nav.contact, href: localizedPath(language, "/contact") },
   ];
 
-  const primaryCta = superAppUrl
+  // The download CTA stays its own, distinct header button (not folded into
+  // primaryCta) so it is always visible regardless of whether the Super App
+  // link is already configured -- per the brief, downloading must never be
+  // more than one tap away from the header.
+  const primaryCta = { label: downloadLabels.navLabel, href: localizedPath(language, "/telecharger"), pinned: true };
+  const secondaryCta = superAppUrl
     ? { label: labels.ctaOpen, href: superAppUrl }
     : { label: labels.ctaNotify, href: localizedPath(language, "/app") };
 
@@ -37,9 +45,10 @@ export function HomePage({ superAppUrl }: HomePageProps) {
         brandHref={localizedPath(language)}
         links={links}
         primaryCta={primaryCta}
+        secondaryCta={secondaryCta}
       />
       <main className="site-main">
-        <SuperAppHero language={language} superAppUrl={superAppUrl} />
+        <SuperAppHero language={language} superAppUrl={superAppUrl} driverAppUrl={driverAppUrl} />
         <UsagesSection language={language} />
         <AudienceEntries language={language} />
       </main>

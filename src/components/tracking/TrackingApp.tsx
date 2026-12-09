@@ -163,7 +163,7 @@ function TrackHeader() {
 function TrackFooter() {
   return (
     <footer className="track-footer">
-      NOKI Service &middot; Ce lien de suivi est temporaire et ne partage que la position du
+      NOKI SERVICES &middot; Ce lien de suivi est temporaire et ne partage que la position du
       trajet, jamais vos coordonnées personnelles.
     </footer>
   );

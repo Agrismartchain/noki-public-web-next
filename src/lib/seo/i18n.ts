@@ -17,6 +17,7 @@ export type LocalizedRoute =
   | "/register"
   | "/login"
   | "/app"
+  | "/telecharger"
   | "/professionnel"
   | "/professionnel/cod"
   | "/professionnel/restaurants"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { HomePage } from "@/components/site/HomePage";
-import { resolveSuperAppUrl } from "@/lib/links/super-app-url";
+import { resolveDriverAppUrl, resolveSuperAppUrl } from "@/lib/links/super-app-url";
 import { buildPageMetadata, organizationJsonLd, renderJsonLd, websiteJsonLd } from "@/lib/seo/metadata";
 import { assertLocale } from "@/lib/seo/i18n";
 
@@ -27,7 +27,7 @@ export default async function LocalizedHomePage({ params }: LocalizedPageProps) 
 
   return (
     <>
-      <HomePage superAppUrl={resolveSuperAppUrl()} />
+      <HomePage superAppUrl={resolveSuperAppUrl()} driverAppUrl={resolveDriverAppUrl()} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: renderJsonLd(organizationJsonLd(currentLocale)) }}
