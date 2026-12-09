@@ -5320,6 +5320,7 @@ html[data-lang="ar"] .noki-login-visual {
 }
 
 .noki-download-cta-secondary {
+  margin-top: 10px;
   background: transparent;
   color: var(--color-text);
   border: 1px solid var(--color-divider);

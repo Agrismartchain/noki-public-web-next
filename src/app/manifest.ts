@@ -4,9 +4,15 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "NOKI SERVICES",
     short_name: "NOKI",
-    description: "COD and e-commerce operations platform for Africa.",
+    description: "Taxi, livraison de repas, courses et marketplace à Brazzaville.",
     start_url: "/fr",
-    display: "standalone",
+    // Deliberately "browser", not "standalone": a standalone display mode
+    // makes this site PWA-installable, which triggers Android's own
+    // "Install app" mini-prompt on mobile. That prompt only adds a
+    // shortcut to this website -- it is not the real Super App -- and
+    // visitors were mistaking it for installing the actual NOKI Services
+    // app. The real app is distributed as an APK from /telecharger only.
+    display: "browser",
     background_color: "#050810",
     theme_color: "#050810",
     icons: [

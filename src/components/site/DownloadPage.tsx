@@ -35,6 +35,8 @@ export function DownloadPage({ superAppUrl, driverAppUrl }: DownloadPageProps) {
       imageAlt: `${labels.customer.name} — aperçu de l'application`,
       url: superAppUrl,
       pendingHref: localizedPath(language, "/contact"),
+      applyHref: undefined as string | undefined,
+      applyCta: undefined as string | undefined,
     },
     {
       key: "driver",
@@ -43,6 +45,11 @@ export function DownloadPage({ superAppUrl, driverAppUrl }: DownloadPageProps) {
       imageAlt: `${labels.driver.name} — chauffeurs et livreurs NOKI à Brazzaville`,
       url: driverAppUrl,
       pendingHref: localizedPath(language, "/chauffeurs"),
+      // Driver candidacy stays visible alongside the download button itself
+      // (not just as a pending-state fallback): downloading the app and
+      // applying to drive are two separate steps, both needed.
+      applyHref: localizedPath(language, "/chauffeurs"),
+      applyCta: labels.driver.pendingCta,
     },
   ];
 
@@ -90,16 +97,23 @@ export function DownloadPage({ superAppUrl, driverAppUrl }: DownloadPageProps) {
                   </ul>
 
                   {card.url ? (
-                    <a
-                      className="noki-download-cta"
-                      href={card.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      data-android=""
-                    >
-                      <AndroidGlyph />
-                      {card.cta}
-                    </a>
+                    <>
+                      <a
+                        className="noki-download-cta"
+                        href={card.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-android=""
+                      >
+                        <AndroidGlyph />
+                        {card.cta}
+                      </a>
+                      {card.applyHref ? (
+                        <a className="noki-download-cta noki-download-cta-secondary" href={card.applyHref}>
+                          {card.applyCta}
+                        </a>
+                      ) : null}
+                    </>
                   ) : (
                     <div className="noki-download-pending">
                       <p className="noki-download-pending-title">{labels.pendingTitle}</p>
