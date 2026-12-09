@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Retours, échanges et remboursements | NOKI SERVICES",
   description:
     "Politique de retours NOKI SERVICES : rétractation 14 jours, délais de signalement, échanges et remboursements sans frais.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -146,7 +146,7 @@ export default function RetoursPage() {
       kicker="Centre légal · Retours"
       title="Retours, échanges et remboursements"
       intro="14 jours pour changer d'avis, des délais clairs pour signaler un problème, et des remboursements sans frais NOKI."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

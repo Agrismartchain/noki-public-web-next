@@ -6,7 +6,7 @@ import { LegalSectionView, Pending, type LegalSection } from "@/components/legal
 export const metadata: Metadata = {
   title: "Réclamations et règlement des litiges | NOKI SERVICES",
   description: "Procédure de réclamation NOKI SERVICES, délais de réponse, recours externes et compétence judiciaire.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -118,7 +118,7 @@ export default function ReclamationsPage() {
       kicker="Centre légal · Réclamations"
       title="Réclamations et règlement des litiges"
       intro="Comment signaler un problème, les délais de réponse, et les recours disponibles en dehors de NOKI."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

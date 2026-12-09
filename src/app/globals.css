@@ -4335,35 +4335,6 @@ html[data-lang="ar"] .noki-login-visual {
     font-size: 44px;
   }
 
-  .noki-superhero {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding-right: 24px;
-    padding-left: 24px;
-    text-align: center;
-  }
-
-  .noki-superhero-copy {
-    align-items: center;
-  }
-
-  .noki-superhero-actions,
-  .noki-superhero-downloads {
-    justify-content: center;
-  }
-
-  .noki-superhero-title {
-    font-size: 38px;
-  }
-
-  .noki-superhero-visual {
-    order: -1;
-  }
-
-  .noki-superhero-screen {
-    width: 46%;
-  }
-
   .noki-why {
     padding-right: 24px;
     padding-left: 24px;
@@ -4909,8 +4880,8 @@ html[data-lang="ar"] .noki-login-visual {
   height: 32px;
   flex: none;
   border-radius: 9px;
-  background: var(--color-accent);
-  color: var(--color-accent-ink);
+  background: var(--color-ink, #0b1430);
+  color: #ffffff;
 }
 
 .noki-superhero-download-text {
@@ -4946,17 +4917,6 @@ html[data-lang="ar"] .noki-login-visual {
   height: auto;
   border-radius: 22px;
   object-fit: cover;
-}
-
-.noki-superhero-screen {
-  position: absolute;
-  bottom: -34px;
-  right: -16px;
-  width: 42%;
-  height: auto;
-  border-radius: 20px;
-  box-shadow: 0 24px 60px rgba(5, 8, 16, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .noki-services,
@@ -5344,6 +5304,8 @@ html[data-lang="ar"] .noki-login-visual {
 
 .noki-download-cta {
   display: inline-flex;
+  align-items: center;
+  gap: 10px;
   width: 100%;
   justify-content: center;
   padding: 15px 26px;
@@ -5476,11 +5438,27 @@ html[data-lang="ar"] .noki-login-visual {
 
 @media (max-width: 900px) {
   .noki-superhero {
+    grid-template-columns: 1fr;
+    gap: 40px;
     padding: 90px 20px 60px;
+    text-align: center;
+  }
+
+  .noki-superhero-copy {
+    align-items: center;
+  }
+
+  .noki-superhero-actions,
+  .noki-superhero-downloads {
+    justify-content: center;
   }
 
   .noki-superhero-title {
     font-size: 36px;
+  }
+
+  .noki-superhero-visual {
+    order: -1;
   }
 
   .noki-services-grid,
@@ -5562,14 +5540,6 @@ html[data-lang="ar"] .noki-login-visual {
   text-decoration: none;
   font-weight: 700;
   font-size: 13.5px;
-}
-
-.legal-draft-banner {
-  padding: 12px 40px;
-  background: #fff3c4;
-  color: #4d3f00;
-  font-size: 13.5px;
-  line-height: 1.5;
 }
 
 .legal-hero {
@@ -5915,24 +5885,8 @@ html[data-lang="ar"] .noki-login-visual {
   font-size: 15px;
 }
 
-.legal-pending,
-.legal-pending-inline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 1px 8px;
-  border-radius: 6px;
-  background: #fff3c4;
-  color: #6b5400;
-  font-weight: 600;
-}
-
-.legal-pending em,
-.legal-pending-inline {
-  font-style: normal;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+.legal-pending {
+  font-style: italic;
 }
 
 .legal-print-bar {
@@ -5975,7 +5929,6 @@ html[data-lang="ar"] .noki-login-visual {
     overflow-x: auto;
   }
 
-  .legal-draft-banner,
   .legal-hero,
   .legal-main,
   .legal-print-bar {
@@ -6000,7 +5953,6 @@ html[data-lang="ar"] .noki-login-visual {
 
 @media print {
   .legal-topbar,
-  .legal-draft-banner,
   .legal-print-bar,
   .legal-footer-wrap {
     display: none !important;

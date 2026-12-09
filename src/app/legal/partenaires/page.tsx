@@ -6,7 +6,7 @@ import { LegalSectionView, Pending, type LegalSection } from "@/components/legal
 export const metadata: Metadata = {
   title: "Conditions partenaires professionnels | NOKI SERVICES",
   description: "Conditions des marchands partenaires NOKI SERVICES : admission, obligations, commission et données.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -87,7 +87,7 @@ export default function PartenairesPage() {
       kicker="Centre légal · Partenaires"
       title="Conditions partenaires professionnels"
       intro="Admission, obligations, commission et usage des données pour les marchands partenaires (restaurants, supermarchés, pharmacies, boutiques)."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

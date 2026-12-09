@@ -38,8 +38,8 @@ export function SuperAppHero({ language, superAppUrl, driverAppUrl }: SuperAppHe
               {labels.ctaOpen}
             </a>
           ) : (
-            <a className="noki-hero-cta-primary" href={localizedPath(language, "/app")}>
-              {labels.ctaNotify}
+            <a className="noki-hero-cta-primary" href={downloadHref}>
+              {labels.ctaDownload}
             </a>
           )}
           <a className="noki-hero-cta-secondary" href="#usages">
@@ -75,18 +75,9 @@ export function SuperAppHero({ language, superAppUrl, driverAppUrl }: SuperAppHe
         <Image
           className="noki-superhero-photo"
           src="/assets/hero/hero-brazzaville-launch.webp"
-          alt=""
+          alt="Livreur et chauffeur NOKI à Brazzaville, cliente utilisant la Super App NOKI"
           width={1672}
           height={941}
-          priority
-          unoptimized
-        />
-        <Image
-          className="noki-superhero-screen"
-          src="/assets/app/app-screen-accueil.webp"
-          alt="Aperçu de la Super App NOKI"
-          width={512}
-          height={768}
           priority
           unoptimized
         />
@@ -95,7 +86,7 @@ export function SuperAppHero({ language, superAppUrl, driverAppUrl }: SuperAppHe
   );
 }
 
-function AndroidGlyph() {
+export function AndroidGlyph() {
   return (
     <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
       <path d="M17.6 9.48l1.84-3.18a.5.5 0 0 0-.86-.5l-1.86 3.22a9.3 9.3 0 0 0-7.44 0L7.42 5.8a.5.5 0 0 0-.86.5L8.4 9.48C5.66 11.08 3.8 13.86 3.5 17.1h17c-.3-3.24-2.16-6.02-4.9-7.62M8.5 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2m7 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2" />

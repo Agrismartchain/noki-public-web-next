@@ -7,6 +7,7 @@ import { SITE_COPY } from "@/components/site/content";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { useSiteLanguage } from "@/components/site/LanguageProvider";
+import { AndroidGlyph } from "@/components/site/SuperAppHero";
 import { localizedPath } from "@/lib/seo/i18n";
 
 type DownloadPageProps = {
@@ -33,7 +34,7 @@ export function DownloadPage({ superAppUrl, driverAppUrl }: DownloadPageProps) {
       image: "/assets/app/app-screen-accueil.webp",
       imageAlt: `${labels.customer.name} — aperçu de l'application`,
       url: superAppUrl,
-      pendingHref: localizedPath(language, "/app"),
+      pendingHref: localizedPath(language, "/contact"),
     },
     {
       key: "driver",
@@ -96,14 +97,15 @@ export function DownloadPage({ superAppUrl, driverAppUrl }: DownloadPageProps) {
                       rel="noopener noreferrer"
                       data-android=""
                     >
+                      <AndroidGlyph />
                       {card.cta}
                     </a>
                   ) : (
                     <div className="noki-download-pending">
                       <p className="noki-download-pending-title">{labels.pendingTitle}</p>
-                      <p className="noki-download-pending-body">{labels.pendingBody}</p>
+                      <p className="noki-download-pending-body">{card.pendingBody}</p>
                       <a className="noki-download-cta noki-download-cta-secondary" href={card.pendingHref}>
-                        {labels.pendingCta}
+                        {card.pendingCta}
                       </a>
                     </div>
                   )}

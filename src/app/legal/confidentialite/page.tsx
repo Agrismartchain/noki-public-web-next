@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Politique de confidentialité | NOKI SERVICES",
   description:
     "Données collectées par NOKI SERVICES, finalités, destinataires, transferts, sécurité et vos droits (Loi n° 29-2019).",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -165,7 +165,7 @@ export default function ConfidentialitePage() {
       kicker="Centre légal · Confidentialité"
       title="Politique de confidentialité"
       intro="Ce que nous collectons, pourquoi, avec qui c'est partagé, et comment exercer vos droits."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

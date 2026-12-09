@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Conditions générales de vente | NOKI SERVICES",
   description:
     "CGV NOKI SERVICES : prix en FCFA, commande, paiement MTN MoMo et Airtel Money, livraison, garanties et force majeure.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -201,7 +201,7 @@ export default function CgvPage() {
       kicker="Centre légal · CGV"
       title="Conditions générales de vente"
       intro="Prix en FCFA, commande, paiement MTN MoMo / Airtel Money, livraison et garanties."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

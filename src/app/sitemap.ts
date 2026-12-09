@@ -7,7 +7,6 @@ const INDEXABLE_ROUTES = [
   "/",
   "/contact",
   "/register",
-  "/app",
   "/telecharger",
   "/professionnel",
   "/professionnel/cod",
@@ -20,10 +19,29 @@ const INDEXABLE_ROUTES = [
   "/chauffeurs/livreur",
 ] as const;
 
+// Legal Center routes are not locale-prefixed: French is the authoritative
+// legal language, so each policy has a single canonical URL.
+const LEGAL_ROUTES = [
+  "/legal",
+  "/legal/cgu",
+  "/legal/cgv",
+  "/legal/retours",
+  "/legal/confidentialite",
+  "/legal/cookies",
+  "/legal/partenaires",
+  "/legal/chauffeurs",
+  "/legal/reclamations",
+  "/legal/mentions-legales",
+] as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return LOCALES.flatMap((locale) =>
+  const localizedEntries = LOCALES.flatMap((locale) =>
     INDEXABLE_ROUTES.map((route) => ({
       url: `${SITE_URL}${localizedPath(locale, route)}`,
     })),
   );
+  const legalEntries = LEGAL_ROUTES.map((route) => ({
+    url: `${SITE_URL}${route}`,
+  }));
+  return [...localizedEntries, ...legalEntries];
 }

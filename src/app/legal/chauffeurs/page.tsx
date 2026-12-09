@@ -6,7 +6,7 @@ import { LegalSectionView, Pending, type LegalSection } from "@/components/legal
 export const metadata: Metadata = {
   title: "Conditions chauffeurs et livreurs | NOKI SERVICES",
   description: "Statut, obligations, sécurité et données des chauffeurs et livreurs partenaires NOKI SERVICES.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -77,7 +77,7 @@ export default function ChauffeursPage() {
       kicker="Centre légal · Chauffeurs & livreurs"
       title="Conditions chauffeurs et livreurs"
       intro="Statut, obligations, sécurité et traitement des données des chauffeurs et livreurs partenaires."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

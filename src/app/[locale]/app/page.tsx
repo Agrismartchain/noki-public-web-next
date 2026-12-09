@@ -1,33 +1,20 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { AppPage } from "@/components/site/AppPage";
-import { isLeadCollectionConfigured } from "@/lib/api/config";
-import { resolveSuperAppUrl } from "@/lib/links/super-app-url";
-import { buildPageMetadata, renderJsonLd, webPageJsonLd } from "@/lib/seo/metadata";
+import { localizedPath } from "@/lib/seo/i18n";
 import { assertLocale } from "@/lib/seo/i18n";
 
 type LocalizedPageProps = {
   params: Promise<{ locale: string }>;
 };
 
-export async function generateMetadata({ params }: LocalizedPageProps): Promise<Metadata> {
-  const { locale } = await params;
-  return buildPageMetadata(assertLocale(locale), "app");
-}
-
-export const dynamic = "force-dynamic";
-
-export default async function LocalizedAppPage({ params }: LocalizedPageProps) {
+// /app used to be a dedicated "pre-launch alert" page (a waiting-list form
+// for the Super App before it was downloadable). Now that real commercial
+// production has been authorized, there is nothing left for that page to
+// collect: /telecharger is the one authoritative place for both apps,
+// showing a real download link when one is configured. A permanent
+// redirect keeps old bookmarks/backlinks working instead of 404ing.
+export default async function LocalizedAppPageRedirect({ params }: LocalizedPageProps) {
   const { locale } = await params;
   const currentLocale = assertLocale(locale);
-
-  return (
-    <>
-      <AppPage superAppUrl={resolveSuperAppUrl()} leadCollectionConfigured={isLeadCollectionConfigured()} />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: renderJsonLd(webPageJsonLd(currentLocale, "app")) }}
-      />
-    </>
-  );
+  redirect(localizedPath(currentLocale, "/telecharger"));
 }

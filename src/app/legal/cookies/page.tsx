@@ -6,7 +6,7 @@ import { LegalSectionView, type LegalSection } from "@/components/legal/LegalCon
 export const metadata: Metadata = {
   title: "Cookies et traceurs | NOKI SERVICES",
   description: "Ce qui s'active sans accord sur NOKI SERVICES, et ce que vous choisissez : tout accepter, tout refuser, personnaliser.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -59,7 +59,7 @@ export default function CookiesPage() {
       kicker="Centre légal · Cookies"
       title="Cookies et traceurs"
       intro="Ce qui s'active sans accord, et ce que vous choisissez à tout moment."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

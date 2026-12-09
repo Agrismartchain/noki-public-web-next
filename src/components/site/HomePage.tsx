@@ -30,14 +30,15 @@ export function HomePage({ superAppUrl, driverAppUrl }: HomePageProps) {
     { key: "contact", label: SITE_COPY[language].nav.contact, href: localizedPath(language, "/contact") },
   ];
 
-  // The download CTA stays its own, distinct header button (not folded into
-  // primaryCta) so it is always visible regardless of whether the Super App
-  // link is already configured -- per the brief, downloading must never be
-  // more than one tap away from the header.
+  // Customer download stays the pinned, always-visible primary header CTA
+  // (download must never be more than one tap away). The driver app gets
+  // its own prominent secondary CTA right next to it -- both apps are
+  // directly downloadable from the header, with no launch-alert fallback.
   const primaryCta = { label: downloadLabels.navLabel, href: localizedPath(language, "/telecharger"), pinned: true };
-  const secondaryCta = superAppUrl
-    ? { label: labels.ctaOpen, href: superAppUrl }
-    : { label: labels.ctaNotify, href: localizedPath(language, "/app") };
+  const secondaryCta = {
+    label: downloadLabels.driver.cta,
+    href: driverAppUrl ?? localizedPath(language, "/telecharger"),
+  };
 
   return (
     <div className="site-shell" id="top">

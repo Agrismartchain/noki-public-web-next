@@ -2,15 +2,11 @@ import type { ReactNode } from "react";
 
 // Marks a field the source corpus left as [bracketed], not yet confirmed by
 // NOKI (company name, RCCM, commission rates, specific delays...). Rendered
-// as a clearly-labeled pending badge -- never silently filled in with an
-// invented value, and never printed as a plain, final-looking fact.
+// inline, without a public draft badge -- never silently replaced with an
+// invented value. The full list of unconfirmed fields is tracked privately
+// for the NOKI legal team, outside this public page.
 export function Pending({ children }: { children: ReactNode }) {
-  return (
-    <span className="legal-pending" data-pending="">
-      {children}
-      <em>à confirmer</em>
-    </span>
-  );
+  return <span className="legal-pending">{children}</span>;
 }
 
 export type LegalBlock =

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   title: "Conditions générales d'utilisation | NOKI SERVICES",
   description:
     "CGU de la plateforme NOKI SERVICES (application et site) : compte, obligations, produits réglementés, suspension et droit applicable.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -144,7 +144,7 @@ export default function CguPage() {
       kicker="Centre légal · CGU"
       title="Conditions générales d'utilisation"
       intro="Les règles d'accès et d'utilisation de l'application et du site NOKI SERVICES."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

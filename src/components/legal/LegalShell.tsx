@@ -38,12 +38,6 @@ export function LegalShell({ kicker, title, intro, version, lastUpdated, stats, 
         </div>
       </header>
 
-      <div className="legal-draft-banner" role="note">
-        <strong>Version de travail, non finalisée.</strong> Ce centre légal reprend le corpus préparé par l’équipe
-        NOKI ; les champs marqués <Pending /> restent à confirmer (raison sociale, RCCM, délais et montants
-        commerciaux) avant publication officielle. Langue de référence&nbsp;: français.
-      </div>
-
       <section className="legal-hero">
         <p className="legal-hero-kicker">{kicker}</p>
         <h1>{title}</h1>
@@ -82,8 +76,4 @@ export function LegalShell({ kicker, title, intro, version, lastUpdated, stats, 
       </div>
     </div>
   );
-}
-
-function Pending() {
-  return <span className="legal-pending-inline">[à confirmer]</span>;
 }

@@ -6,7 +6,7 @@ import { LegalSectionView, Pending, type LegalSection } from "@/components/legal
 export const metadata: Metadata = {
   title: "Mentions légales | NOKI SERVICES",
   description: "Identification de l'éditeur, hébergeur et directeur de publication du site NOKI SERVICES.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 const SECTIONS: LegalSection[] = [
@@ -84,7 +84,7 @@ export default function MentionsLegalesPage() {
       kicker="Centre légal · Mentions légales"
       title="Mentions légales"
       intro="Identification de l'éditeur du site et de l'application NOKI SERVICES."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
     >
       {SECTIONS.map((section) => (

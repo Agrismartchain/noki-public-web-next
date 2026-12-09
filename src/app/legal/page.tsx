@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Centre légal | NOKI SERVICES",
   description:
     "Conditions d'utilisation et de vente, retours, paiements et données personnelles de NOKI SERVICES à Brazzaville.",
-  robots: { index: false, follow: true },
+  robots: { index: true, follow: true },
 };
 
 export default function LegalHubPage() {
@@ -17,7 +17,7 @@ export default function LegalHubPage() {
       kicker="Centre légal"
       title="Des règles claires, pour chaque commande."
       intro="Conditions d'utilisation et de vente, retours, paiements et données personnelles de NOKI SERVICES — rédigés selon le droit congolais : Loi n° 36-2024 sur la protection du consommateur et Loi n° 29-2019 sur les données personnelles."
-      version="0.1 (travail)"
+      version="1.0"
       lastUpdated="9 décembre 2026"
       stats={[
         { value: "14", unit: "jours ouvrables", label: "à compter de la livraison, pour changer d'avis sur un produit non périssable." },
